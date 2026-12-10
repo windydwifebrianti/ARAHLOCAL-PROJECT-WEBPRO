@@ -1,26 +1,61 @@
 <?php
 
-/**
- * Referensi Routing Frontend Laravel untuk ARAHLOCAL (Frontend Only).
- * Tidak menggunakan Controller bisnis, Model, atau Database.
- * Dapat langsung digunakan saat tim backend mengintegrasikan view ke project Laravel penuh.
- */ 
-
-/*
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 
-Route::view('/', 'home.index', ['activeNav' => 'home'])->name('home');
-Route::view('/guides', 'guides.index', ['activeNav' => 'guides'])->name('guides.index');
-Route::get('/guides/{id}', fn (string $id) => view('guides.show', ['activeNav' => 'guides', 'guideId' => $id]))->name('guides.show');
-Route::view('/about', 'about.index', ['activeNav' => 'about'])->name('about');
+// Public pages
+Route::get('/', fn() => view('home.index'))->name('home');
+Route::get('/about', fn() => view('about.index'))->name('about');
 
-Route::view('/login', 'auth.login', ['activeNav' => 'login'])->name('login');
-Route::view('/register', 'auth.register', ['activeNav' => 'register'])->name('register');
+Route::get('/guides', fn() => view('guides.index'))
+    ->name('guides.index');
 
-Route::view('/profile', 'profile.index', ['activeNav' => 'profile'])->name('profile');
-Route::view('/bookings', 'bookings.index', ['activeNav' => 'bookings'])->name('bookings.index');
-Route::get('/booking/{id}', fn (string $id) => view('booking.checkout', ['activeNav' => 'bookings', 'guideId' => $id]))->name('booking.checkout');
+Route::get('/guides/{id}', function ($id) {
+    return view('guides.show', ['guideId' => $id]);
+})->name('guides.show');
 
-Route::view('/guide/dashboard', 'guide.dashboard', ['activeNav' => 'guide-dashboard'])->name('guide.dashboard');
-Route::view('/admin/dashboard', 'admin.dashboard', ['activeNav' => 'admin-dashboard'])->name('admin.dashboard');
-*/
+// Guest only
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
+});
+
+// Authenticated users
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    Route::get('/profile', fn() => view('profile.index'))
+        ->name('profile');
+
+    Route::get('/bookings', fn() => view('bookings.index'))
+        ->name('bookings.index');
+
+    Route::get('/booking/{id?}', function ($id = null) {
+        return view('booking.checkout', [
+            'guideId' => $id ?? '1'
+        ]);
+    })->name('booking.checkout');
+});
+
+// Guide
+Route::middleware(['auth', 'role:guide'])->prefix('guide')->group(function () {
+    Route::get('/dashboard', fn() => view('guide.dashboard'))
+        ->name('guide.dashboard');
+});
+
+// Admin
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('/dashboard', fn() => view('admin.dashboard'))
+        ->name('admin.dashboard');
+});
