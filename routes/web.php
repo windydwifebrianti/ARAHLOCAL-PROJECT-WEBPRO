@@ -1,8 +1,11 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\SupportTicketController;
 
 // ========================================
 // PUBLIC PAGES
@@ -18,7 +21,8 @@ Route::get('/about', function () {
 
 // ========================================
 // GUIDE CATALOG
-// Akan dikembangkan oleh Dina.
+// Sementara menggunakan Blade yang tersedia.
+// Akan dihubungkan dengan database oleh Dina.
 // ========================================
 
 Route::get('/guides', function () {
@@ -32,18 +36,16 @@ Route::get('/guides/{id}', function ($id) {
 })->name('guides.show');
 
 // ========================================
-// AUTHENTICATION - GUEST ONLY
+// GUEST ROUTES
 // ========================================
 
 Route::middleware('guest')->group(function () {
 
-    // Halaman login.
     Route::get('/login', [
         AuthController::class,
         'showLogin'
     ])->name('login');
 
-    // Proses login.
     Route::post('/login', [
         AuthController::class,
         'login'
@@ -51,13 +53,11 @@ Route::middleware('guest')->group(function () {
     ->middleware('throttle:5,1')
     ->name('login.store');
 
-    // Halaman registrasi.
     Route::get('/register', [
         AuthController::class,
         'showRegister'
     ])->name('register');
 
-    // Proses registrasi.
     Route::post('/register', [
         AuthController::class,
         'register'
@@ -66,29 +66,85 @@ Route::middleware('guest')->group(function () {
 });
 
 // ========================================
-// AUTHENTICATED TRAVELER
+// AUTHENTICATED TRAVELER ROUTES
 // ========================================
 
 Route::middleware('auth')->group(function () {
 
-    // Logout.
+    // ------------------------------------
+    // LOGOUT
+    // ------------------------------------
+
     Route::post('/logout', [
         AuthController::class,
         'logout'
     ])->name('logout');
 
-    // Profil Traveler.
-    Route::get('/profile', function () {
-        return view('profile.index');
-    })->name('profile');
 
-    // Riwayat booking.
+    // ------------------------------------
+    // PROFILE
+    // ------------------------------------
+
+    Route::get('/profile', [
+        ProfileController::class,
+        'index'
+    ])->name('profile');
+
+    Route::patch('/profile', [
+        ProfileController::class,
+        'update'
+    ])->name('profile.update');
+
+    Route::patch('/profile/password', [
+        ProfileController::class,
+        'updatePassword'
+    ])->name('profile.password.update');
+
+    Route::delete('/profile', [
+        ProfileController::class,
+        'destroy'
+    ])->name('profile.destroy');
+
+
+    // ------------------------------------
+    // NOTIFICATIONS
+    // ------------------------------------
+
+    Route::get('/notifications', [
+        NotificationController::class,
+        'index'
+    ])->name('notifications.index');
+
+    Route::patch('/notifications/read-all', [
+        NotificationController::class,
+        'markAllRead'
+    ])->name('notifications.read-all');
+
+    Route::patch('/notifications/{notification}/read', [
+        NotificationController::class,
+        'markRead'
+    ])->name('notifications.read');
+
+
+    // ------------------------------------
+    // SUPPORT TICKETS
+    // ------------------------------------
+
+    Route::post('/support-tickets', [
+        SupportTicketController::class,
+        'store'
+    ])->name('support-tickets.store');
+
+
+    // ------------------------------------
+    // BOOKING
+    // Sementara menunggu implementasi Azma.
+    // ------------------------------------
+
     Route::get('/bookings', function () {
         return view('bookings.index');
     })->name('bookings.index');
 
-    // Checkout.
-    // Akan dikembangkan lebih lanjut oleh Azma.
     Route::get('/booking/{id?}', function ($id = null) {
         return view('booking.checkout', [
             'guideId' => $id ?? '1'
