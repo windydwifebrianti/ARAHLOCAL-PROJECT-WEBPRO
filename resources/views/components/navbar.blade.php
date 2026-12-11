@@ -170,7 +170,7 @@
                             <i class="bi bi-bell"></i>
 
                             <span
-                                id="alNotifDot"
+                                id="alServerNotifDot"
                                 class="al-notif-dot"
                             ></span>
 
@@ -186,13 +186,13 @@
                                 <span class="fw-bold small text-al-primary">
 
                                     Notifikasi
-                                    (<span id="alNotifCount">0</span>)
+                                    (<span id="alServerNotifCount">0</span>)
 
                                 </span>
 
                                 <a
                                     href="#"
-                                    id="alMarkNotifReadBtn"
+                                    id="alMarkServerNotifReadBtn"
                                     class="small text-al-secondary"
                                 >
                                     Tandai semua dibaca
@@ -201,7 +201,7 @@
                             </div>
 
                             <div
-                                id="alNotifList"
+                                id="alServerNotifList"
                                 style="max-height:280px;overflow-y:auto;"
                             ></div>
 
