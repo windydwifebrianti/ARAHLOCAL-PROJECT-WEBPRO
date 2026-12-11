@@ -278,21 +278,33 @@
       </div>
       <div class="col-lg-6">
         <div class="al-cta-guide d-flex flex-column justify-content-between">
-          <div>
-            <span class="al-badge al-badge-verified mb-3" data-i18n="home.cta_guide_badge">Untuk Pemandu Lokal</span>
-            <h3 class="text-al-primary mb-2" data-i18n="home.cta_guide_title">Apakah Anda Pemandu Wisata Lokal Indonesia?</h3>
-            <p class="text-al-muted mb-4" data-i18n="home.cta_guide_desc">Bergabung bersama ratusan pemandu bersertifikat, atur tarif dan jadwal sendiri, dan bagikan budaya daerahmu ke wisatawan dunia.</p>
-          </div>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="{{ url('/register?role=guide') }}" class="btn btn-al-primary px-4">
-              <span data-i18n="home.cta_guide_btn">Daftar Sebagai Pemandu</span> <i class="bi bi-briefcase ms-1"></i>
-            </a>
-            <a href="{{ url('/guide/dashboard') }}" class="btn btn-al-outline px-3">
-              <span data-i18n="nav.guide_dash">Dashboard Pemandu</span>
-            </a>
-          </div>
+
+        <div>
+            <span class="al-badge al-badge-cream mb-3">
+                Pemandu Lokal Indonesia
+            </span>
+
+            <h3 class="text-al-primary mb-2">
+                Kenali Pemandu Wisata Lokal Indonesia
+            </h3>
+
+            <p class="text-al-muted mb-4">
+                Temukan pemandu lokal dengan pengalaman,
+                keahlian, bahasa, dan pengetahuan budaya
+                dari berbagai destinasi di Indonesia.
+            </p>
         </div>
-      </div>
+
+        <div>
+            <a href="{{ url('/guides') }}"
+                class="btn btn-al-primary px-4">
+                <span>Lihat Profil Pemandu</span>
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
     </div>
   </div>
 </section>
