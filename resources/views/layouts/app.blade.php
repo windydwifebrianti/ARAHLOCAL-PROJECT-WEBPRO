@@ -39,7 +39,10 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ asset('js/language.js') }}"></script>
   <script src="{{ asset('js/mock-data.js') }}"></script>
-  <script src="{{ asset('js/app.js') }}"></script>
-  @stack('scripts')
+ <script src="{{ asset('js/app.js') }}"></script>
+ <script src="{{ asset('js/notifications.js') }}"></script>
+ <script src="{{ asset('js/support-tickets.js') }}"></script>
+
+@stack('scripts')
 </body>
 </html>
