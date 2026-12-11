@@ -1,61 +1,98 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-// Public pages
-Route::get('/', fn() => view('home.index'))->name('home');
-Route::get('/about', fn() => view('about.index'))->name('about');
+// ========================================
+// PUBLIC PAGES
+// ========================================
 
-Route::get('/guides', fn() => view('guides.index'))
-    ->name('guides.index');
+Route::get('/', function () {
+    return view('home.index');
+})->name('home');
+
+Route::get('/about', function () {
+    return view('about.index');
+})->name('about');
+
+// ========================================
+// GUIDE CATALOG
+// Akan dikembangkan oleh Dina.
+// ========================================
+
+Route::get('/guides', function () {
+    return view('guides.index');
+})->name('guides.index');
 
 Route::get('/guides/{id}', function ($id) {
-    return view('guides.show', ['guideId' => $id]);
+    return view('guides.show', [
+        'guideId' => $id
+    ]);
 })->name('guides.show');
 
-// Guest only
+// ========================================
+// AUTHENTICATION - GUEST ONLY
+// ========================================
+
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])
-        ->name('login');
 
-    Route::post('/login', [AuthController::class, 'login'])
-        ->middleware('throttle:5,1')
-        ->name('login.store');
+    // Halaman login.
+    Route::get('/login', [
+        AuthController::class,
+        'showLogin'
+    ])->name('login');
 
-    Route::get('/register', [AuthController::class, 'showRegister'])
-        ->name('register');
+    // Proses login.
+    Route::post('/login', [
+        AuthController::class,
+        'login'
+    ])
+    ->middleware('throttle:5,1')
+    ->name('login.store');
 
-    Route::post('/register', [AuthController::class, 'register'])
-        ->name('register.store');
+    // Halaman registrasi.
+    Route::get('/register', [
+        AuthController::class,
+        'showRegister'
+    ])->name('register');
+
+    // Proses registrasi.
+    Route::post('/register', [
+        AuthController::class,
+        'register'
+    ])->name('register.store');
+
 });
 
-// Authenticated users
+// ========================================
+// AUTHENTICATED TRAVELER
+// ========================================
+
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
 
-    Route::get('/profile', fn() => view('profile.index'))
-        ->name('profile');
+    // Logout.
+    Route::post('/logout', [
+        AuthController::class,
+        'logout'
+    ])->name('logout');
 
-    Route::get('/bookings', fn() => view('bookings.index'))
-        ->name('bookings.index');
+    // Profil Traveler.
+    Route::get('/profile', function () {
+        return view('profile.index');
+    })->name('profile');
 
+    // Riwayat booking.
+    Route::get('/bookings', function () {
+        return view('bookings.index');
+    })->name('bookings.index');
+
+    // Checkout.
+    // Akan dikembangkan lebih lanjut oleh Azma.
     Route::get('/booking/{id?}', function ($id = null) {
         return view('booking.checkout', [
             'guideId' => $id ?? '1'
         ]);
     })->name('booking.checkout');
-});
 
-// Guide
-Route::middleware(['auth', 'role:guide'])->prefix('guide')->group(function () {
-    Route::get('/dashboard', fn() => view('guide.dashboard'))
-        ->name('guide.dashboard');
-});
-
-// Admin
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
-    Route::get('/dashboard', fn() => view('admin.dashboard'))
-        ->name('admin.dashboard');
 });
