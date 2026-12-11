@@ -40,8 +40,8 @@
   <script src="{{ asset('js/language.js') }}"></script>
   <script src="{{ asset('js/mock-data.js') }}"></script>
  <script src="{{ asset('js/app.js') }}"></script>
- <script src="{{ asset('js/notifications.js') }}"></script>
- <script src="{{ asset('js/support-tickets.js') }}"></script>
+ <script src="{{ asset('js/notification.js') }}"></script>
+ <script src="{{ asset('js/support-ticket.js') }}"></script>
 
 @stack('scripts')
 </body>
