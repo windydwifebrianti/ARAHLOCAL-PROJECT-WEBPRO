@@ -2,17 +2,17 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\GuideController;
 
 // Public pages
 Route::get('/', fn() => view('home.index'))->name('home');
 Route::get('/about', fn() => view('about.index'))->name('about');
 
-Route::get('/guides', [GuideController::class, 'index'])
+Route::get('/guides', fn() => view('guides.index'))
     ->name('guides.index');
 
-Route::get('/guides/{id}', [GuideController::class, 'show'])
-    ->name('guides.show');
+Route::get('/guides/{id}', function ($id) {
+    return view('guides.show', ['guideId' => $id]);
+})->name('guides.show');
 
 // Guest only
 Route::middleware('guest')->group(function () {

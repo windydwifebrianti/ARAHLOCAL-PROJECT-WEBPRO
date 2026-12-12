@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class GuideProfile extends Model
 {
@@ -29,16 +28,6 @@ class GuideProfile extends Model
         'is_active',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'hourly_rate' => 'decimal:2',
-            'experience_years' => 'integer',
-            'is_featured' => 'boolean',
-            'is_active' => 'boolean',
-        ];
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -52,10 +41,5 @@ class GuideProfile extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'guide_id');
-    }
-
-    public function favorites(): HasMany
-    {
-        return $this->hasMany(Favorite::class, 'guide_id');
     }
 }
