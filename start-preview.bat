@@ -1,10 +1,11 @@
 @echo off
-title ARAHLOCAL Frontend Preview Server
+title ARAHLOCAL Local Server
 echo ====================================================
 echo   ARAHLOCAL - Tropical Modern Travel Marketplace
-echo   Starting local PHP Blade preview server...
+echo   Starting Laravel server...
 echo   URL: http://127.0.0.1:8000
+echo   (Tekan Ctrl+C untuk berhenti)
 echo ====================================================
 cd /d "%~dp0"
-php -S 127.0.0.1:8000 -t public public\index.php
+php artisan serve --host=127.0.0.1 --port=8000
 pause

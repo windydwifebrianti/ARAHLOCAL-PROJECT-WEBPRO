@@ -22,15 +22,25 @@
 
     <form id="alLoginForm" method="POST" action="{{ route('login.store') }}">
         @csrf
+
+        @if ($errors->any())
+            <div class="alert alert-danger small py-2" role="alert">
+                <i class="bi bi-exclamation-circle-fill me-1"></i>
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        @if (session('status'))
+            <div class="alert alert-info small py-2" role="alert">{{ session('status') }}</div>
+        @endif
+
         <div class="mb-3">
             <label class="al-label" for="loginEmail" data-i18n="auth.email">Alamat Email</label>
             <div class="al-input-icon-wrap">
                 <i class="bi bi-envelope al-input-icon"></i>
-                <input type="email" name="email" id="loginEmail" class="al-input" placeholder="nama@email.com"
-                    value="raditya.pratama@email.com" required>
+                <input type="email" name="email" id="loginEmail" class="al-input @error('email') is-invalid @enderror"
+                    placeholder="nama@email.com" value="{{ old('email') }}" autocomplete="username" required autofocus>
             </div>
-            <div class="invalid-feedback d-block small text-danger d-none" id="loginEmailErr">Masukkan alamat email yang
-                valid.</div>
         </div>
 
         <div class="mb-3">
@@ -42,19 +52,17 @@
             <div class="al-input-icon-wrap">
                 <i class="bi bi-lock al-input-icon"></i>
                 <input type="password" name="password" id="loginPassword" class="al-input pe-5" placeholder="••••••••"
-                    value="Arahlocal2026" required>
+                    autocomplete="current-password" required>
                 <button type="button" class="al-password-toggle js-toggle-pw" data-target="#loginPassword"
                     aria-label="Show/hide password">
                     <i class="bi bi-eye"></i>
                 </button>
             </div>
-            <div class="invalid-feedback d-block small text-danger d-none" id="loginPwErr">Kata sandi minimal 6
-                karakter.</div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <label class="form-check small text-al-muted mb-0">
-                <input type="checkbox" name="remember" value="1" id="loginRemember" class="form-check-input" checked>
+                <input type="checkbox" name="remember" value="1" id="loginRemember" class="form-check-input">
                 <span class="form-check-label" data-i18n="auth.remember_me">Ingat saya di perangkat ini</span>
             </label>
         </div>
@@ -76,19 +84,21 @@
             <span data-i18n="auth.google_btn">Lanjutkan dengan Google (Simulasi UI)</span>
         </button>
 
-        <!-- Demo Role Quick Switcher -->
+        @if (app()->environment('local'))
+        <!-- Akses cepat demo: HANYA tampil di APP_ENV=local (akun dibuat oleh DemoUserSeeder) -->
         <div class="p-3 rounded-3 bg-al-cream-soft border border-al small">
             <div class="fw-bold text-al-primary mb-2"><i class="bi bi-lightning-charge me-1"></i>Akses Cepat Demo
-                Frontend:</div>
+                (lokal):</div>
             <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn btn-sm btn-al-cream js-demo-login"
-                    data-role="traveler">Traveler</button>
-                <button type="button" class="btn btn-sm btn-al-cream js-demo-login" data-role="guide">Tour
-                    Guide</button>
+                    data-email="raditya.pratama@email.com" data-password="Arahlocal2026">Traveler</button>
                 <button type="button" class="btn btn-sm btn-al-cream js-demo-login"
-                    data-role="admin">Administrator</button>
+                    data-email="wayan.ubud@arahlocal.id" data-password="Arahlocal2026">Tour Guide</button>
+                <button type="button" class="btn btn-sm btn-al-cream js-demo-login"
+                    data-email="admin@arahlocal.id" data-password="Arahlocal2026">Administrator</button>
             </div>
         </div>
+        @endif
 
         <p class="text-center small text-al-muted mt-3 mb-0">
             <span data-i18n="auth.no_account">Belum punya akun?</span>

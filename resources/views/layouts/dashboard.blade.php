@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'ARAHLOCAL — Dashboard')</title>
   <link rel="icon" type="image/x-icon" href="{{ asset('logo/favicon.ico') }}">
 
@@ -39,10 +40,13 @@
           <i class="bi bi-globe2"></i>
           <span data-i18n="nav.back_home">Kembali ke Beranda</span>
         </a>
-        <a href="{{ url('/login') }}" class="al-sidebar-link text-warning">
-          <i class="bi bi-box-arrow-right"></i>
-          <span data-i18n="nav.logout">Keluar</span>
-        </a>
+        <form method="POST" action="{{ route('logout') }}" class="m-0">
+          @csrf
+          <button type="submit" class="al-sidebar-link text-warning w-100 border-0 bg-transparent text-start">
+            <i class="bi bi-box-arrow-right"></i>
+            <span data-i18n="nav.logout">Keluar</span>
+          </button>
+        </form>
       </div>
     </aside>
 

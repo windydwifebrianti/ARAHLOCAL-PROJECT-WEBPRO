@@ -40,10 +40,17 @@
       <div class="col-lg-3">
         <h6 data-i18n="footer.portals">Akses Cepat &amp; Demo</h6>
         <ul class="list-unstyled d-flex flex-column gap-2 small">
-          <li><a href="{{ url('/profile') }}"><i class="bi bi-person me-1"></i><span data-i18n="nav.profile">Profil Traveler</span></a></li>
-          <li><a href="{{ url('/guide/dashboard') }}"><i class="bi bi-compass me-1"></i><span data-i18n="nav.guide_dash">Dashboard Pemandu</span></a></li>
-          <li><a href="{{ url('/admin/dashboard') }}"><i class="bi bi-shield-check me-1"></i><span data-i18n="nav.admin_dash">Dashboard Admin</span></a></li>
-          <li><a href="{{ url('/login') }}"><i class="bi bi-box-arrow-in-right me-1"></i><span data-i18n="nav.sign_in">Masuk / Daftar</span></a></li>
+          @auth
+            <li><a href="{{ url('/profile') }}"><i class="bi bi-person me-1"></i><span data-i18n="nav.profile">Profil Traveler</span></a></li>
+            @if (auth()->user()->role === 'guide')
+              <li><a href="{{ url('/guide/dashboard') }}"><i class="bi bi-compass me-1"></i><span data-i18n="nav.guide_dash">Dashboard Pemandu</span></a></li>
+            @endif
+            @if (auth()->user()->role === 'admin')
+              <li><a href="{{ url('/admin/dashboard') }}"><i class="bi bi-shield-check me-1"></i><span data-i18n="nav.admin_dash">Dashboard Admin</span></a></li>
+            @endif
+          @else
+            <li><a href="{{ url('/login') }}"><i class="bi bi-box-arrow-in-right me-1"></i><span data-i18n="nav.sign_in">Masuk / Daftar</span></a></li>
+          @endauth
         </ul>
       </div>
     </div>

@@ -6,6 +6,39 @@
 (function (window, $) {
   'use strict';
 
+  // ---- Gambar rusak / hilang -> placeholder (logo diganti teks) ----
+  var FALLBACK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#E3EDE6"/>' +
+    '<circle cx="48" cy="38" r="16" fill="#9DB8A8"/><path d="M16 88c2-18 16-28 32-28s30 10 32 28z" fill="#9DB8A8"/></svg>';
+  var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(FALLBACK_SVG);
+
+  function handleBrokenImage(img) {
+    if (!img || img.getAttribute('data-al-fallback')) return;
+    img.setAttribute('data-al-fallback', '1');
+    var src = img.getAttribute('src') || '';
+
+    if (src.indexOf('/logo/') !== -1) {
+      var span = document.createElement('span');
+      span.className = (img.className || '') + ' fw-bold text-al-primary';
+      span.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+      span.style.letterSpacing = '.02em';
+      span.textContent = 'ARAHLOCAL';
+      if (img.parentNode) img.parentNode.replaceChild(span, img);
+      return;
+    }
+    img.src = FALLBACK_IMG;
+  }
+
+  document.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'IMG') handleBrokenImage(e.target);
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // gambar yang sudah gagal dimuat sebelum listener terpasang
+    Array.prototype.forEach.call(document.images, function (img) {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) handleBrokenImage(img);
+    });
+  });
+
   function formatIDR(amount) {
     const num = Number(amount) || 0;
     return 'Rp ' + num.toLocaleString('id-ID');
@@ -258,7 +291,7 @@
       const state = window.ArahLocalData.loadState();
       state.adminReports.unshift({
         id: 'RPT-' + Math.floor(300 + Math.random() * 699),
-        reporter: state.user.name || 'Wisatawan',
+        reporter: $('meta[name="al-user-name"]').attr('content') || state.user.name || 'Wisatawan',
         reported: subject,
         category: category,
         description: desc,

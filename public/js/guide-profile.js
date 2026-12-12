@@ -9,6 +9,84 @@
   let selectedSlot = '08:00 - 12:00';
   let guestCount = 2;
 
+  // ---- Ketersediaan NYATA dari backend (menggantikan weeklySlots mock) ----
+  const availability = { loaded: false, error: false, days: [] };
+
+  function guideIdFromPage() {
+    return $('#alGuideProfileRoot').attr('data-guide-id') || '1';
+  }
+
+  function renderAvailabilityGrid() {
+    const i18n = window.ArahLocalI18n;
+    const $grid = $('#gpWeeklyGrid');
+    if (!$grid.length) return;
+
+    if (!availability.loaded) {
+      $grid.html('<div class="col-12 small text-al-muted">Memuat ketersediaan...</div>');
+      return;
+    }
+
+    if (availability.error || !availability.days.length) {
+      $grid.html('<div class="col-12 small text-danger">Ketersediaan belum dapat dimuat. Muat ulang halaman untuk mencoba lagi.</div>');
+      return;
+    }
+
+    const activeDate = $('#bpDateInput').val();
+    const lang = i18n.getLanguage() === 'en' ? 'en-US' : 'id-ID';
+
+    $grid.html(availability.days.map(function (d) {
+      const ok = d.status === 'available';
+      const selected = ok && d.date === activeDate;
+      const dayLabel = new Date(d.date + 'T00:00:00').toLocaleDateString(lang, { weekday: 'short' });
+      const stateLabel = ok ? i18n.t('common.available') : (d.status === 'off' ? 'Libur' : i18n.t('common.booked'));
+      return (
+        '<div class="col">' +
+          '<button type="button" class="al-day-pill ' + (ok ? '' : 'is-booked') + ' ' + (selected ? 'is-selected' : '') + '" ' +
+            (ok ? 'data-pick-date="' + d.date + '"' : 'disabled') + '>' +
+            '<div class="text-uppercase" style="font-size:11px;opacity:.8;">' + dayLabel + '</div>' +
+            '<div class="fw-bold fs-5">' + d.day_number + '</div>' +
+            '<div style="font-size:10.5px;">' + stateLabel + '</div>' +
+          '</button>' +
+        '</div>'
+      );
+    }).join(''));
+  }
+
+  function loadAvailability() {
+    availability.loaded = false;
+    availability.error = false;
+    renderAvailabilityGrid();
+
+    const url = '/guides/' + encodeURIComponent(guideIdFromPage()) + '/availability?duration=' + selectedHours;
+
+    return fetch(url, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        availability.days = data.days || [];
+        availability.loaded = true;
+
+        const available = availability.days.filter(function (d) { return d.status === 'available'; });
+        const $date = $('#bpDateInput');
+
+        if (availability.days.length) { $date.attr('min', availability.days[0].date); }
+
+        // Pastikan tanggal yang terpilih benar-benar tersedia.
+        const stillValid = available.some(function (d) { return d.date === $date.val(); });
+        if (!stillValid && available.length) { $date.val(available[0].date); }
+
+        renderAvailabilityGrid();
+        updateBookingCalculation();
+      })
+      .catch(function () {
+        availability.loaded = true;
+        availability.error = true;
+        renderAvailabilityGrid();
+      });
+  }
+
   function updateBookingCalculation() {
     if (!currentGuide) return;
     const app = window.ArahLocalApp;
@@ -24,7 +102,7 @@
     $('#bpTotalIDR').text(app.formatIDR(total));
     $('#bpTotalUSD').text(app.formatUSDApprox(total));
 
-    const date = $('#bpDateInput').val() || '2026-12-12';
+    const date = $('#bpDateInput').val() || new Date().toISOString().slice(0, 10);
     const qs = $.param({
       date: date,
       hours: selectedHours,
@@ -114,23 +192,8 @@
       return '<li class="d-flex gap-2"><i class="bi bi-x text-danger fw-bold"></i><span>' + i18n.pick(x) + '</span></li>';
     }).join(''));
 
-    // Weekly Schedule Pills
-    const activeDate = $('#bpDateInput').val();
-    $('#gpWeeklyGrid').html(g.weeklySlots.map(function (slot) {
-      const isBooked = slot.status === 'booked';
-      const isSelected = !isBooked && slot.date === activeDate;
-      const dayLabel = i18n.getLanguage() === 'en' ? slot.dayEn : slot.day;
-      return (
-        '<div class="col">' +
-          '<button type="button" class="al-day-pill ' + (isBooked ? 'is-booked' : '') + ' ' + (isSelected ? 'is-selected' : '') + '" ' +
-            (isBooked ? 'disabled' : 'data-pick-date="' + slot.date + '"') + '>' +
-            '<div class="text-uppercase" style="font-size:11px;opacity:.8;">' + dayLabel + '</div>' +
-            '<div class="fw-bold fs-5">' + slot.num + '</div>' +
-            '<div style="font-size:10.5px;">' + (isBooked ? i18n.t('common.booked') : i18n.t('common.available')) + '</div>' +
-          '</button>' +
-        '</div>'
-      );
-    }).join(''));
+    // Jadwal ketersediaan: data nyata dari backend (di-cache, tidak fetch ulang tiap render)
+    renderAvailabilityGrid();
 
     // Reviews
     const guideReviews = state.reviews.filter(function (r) { return Number(r.guideId) === Number(g.id); });
@@ -177,6 +240,7 @@
 
   $(function () {
     renderGuideProfile();
+    loadAvailability();
 
     $(document).on('click', '[data-pick-date]', function () {
       const picked = $(this).attr('data-pick-date');
@@ -194,6 +258,7 @@
       $('.js-bp-duration').removeClass('btn-al-primary').addClass('btn-al-cream');
       $(this).removeClass('btn-al-cream').addClass('btn-al-primary');
       updateBookingCalculation();
+      loadAvailability();
     });
 
     $('#bpGuestMinus').on('click', function () {

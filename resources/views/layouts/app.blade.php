@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="al-user-name" content="{{ auth()->user()->name ?? '' }}">
   <title>@yield('title', 'ARAHLOCAL — Temukan Pemandu Wisata Lokal Indonesia')</title>
   <link rel="icon" type="image/x-icon" href="{{ asset('logo/favicon.ico') }}">
 
@@ -25,6 +27,15 @@
   @include('components.navbar')
 
   <main>
+    @if (session('status'))
+      <div class="container pt-3">
+        <div class="alert alert-info alert-dismissible fade show small mb-0" role="alert">
+          {{ session('status') }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+      </div>
+    @endif
+
     @yield('content')
   </main>
 

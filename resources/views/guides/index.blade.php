@@ -32,7 +32,7 @@
         <div class="col-lg-3 col-md-6">
           <div class="al-search-field">
             <label for="filterDate"><i class="bi bi-calendar-event me-1 text-al-primary"></i><span data-i18n="hero.search_date_label">Tanggal Perjalanan</span></label>
-            <input type="date" id="filterDate" value="2026-12-12">
+            <input type="date" id="filterDate" value="{{ now('Asia/Jakarta')->toDateString() }}" min="{{ now('Asia/Jakarta')->toDateString() }}">
           </div>
         </div>
         <div class="col-lg-2 col-md-6">

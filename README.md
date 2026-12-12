@@ -12,14 +12,25 @@ Proyek ini adalah implementasi **Frontend Only** untuk website marketplace peman
 - **Google Fonts:** Plus Jakarta Sans (Heading) & DM Sans (Body)
 - **Sistem Bilingual:** Default **Bahasa Indonesia (`ID`)**, alternatif **English (`EN`)**
 
-## Cara Menjalankan Preview Lokal
-Pastikan PHP (XAMPP) tersedia di PATH, lalu jalankan salah satu cara berikut:
-1. Klik dua kali file `start-preview.bat`, atau
-2. Jalankan melalui terminal di folder `D:\ARAHLOCAL`:
-   ```powershell
-   php -S 127.0.0.1:8000 -t public public\index.php
+## Cara Menjalankan (Laravel + MySQL)
+1. `composer install`
+2. Salin `.env.example` → `.env` (atau pakai `.env` yang ada), atur `DB_*`, lalu `php artisan key:generate`
+3. Buat database kosong `arahlocal` di MySQL, lalu jalankan:
+   ```bash
+   php artisan migrate:fresh --seed
    ```
-3. Buka browser dan kunjungi: **http://127.0.0.1:8000**
+   Seeder membuat 10 guide contoh, akun demo, dan jadwal mingguan guide.
+4. `php artisan serve` → buka **http://127.0.0.1:8000**
+5. (Opsional) `php artisan schedule:work` agar booking yang tidak dibayar otomatis kedaluwarsa.
+
+### Akun Demo (dibuat `DemoUserSeeder` / `AdminUserSeeder`)
+| Peran | Email | Password |
+|---|---|---|
+| Traveler | `raditya.pratama@email.com` | `Arahlocal2026` |
+| Tour Guide | `wayan.ubud@arahlocal.id` | `Arahlocal2026` |
+| Admin | `admin@arahlocal.id` | `Arahlocal2026` |
+
+> Ganti password akun demo/admin sebelum dipakai di luar lokal. Tombol "Akses Cepat Demo" di halaman login hanya tampil saat `APP_ENV=local`.
 
 ## Daftar Halaman Frontend
 - `/` — Homepage
@@ -34,5 +45,7 @@ Pastikan PHP (XAMPP) tersedia di PATH, lalu jalankan salah satu cara berikut:
 - `/guide/dashboard` — Tour Guide Dashboard
 - `/admin/dashboard` — Administrator Dashboard
 
-## Catatan Simulasi Frontend
-Seluruh data (pemandu, booking, pembayaran, chat, review, verifikasi admin) bersifat **mock data frontend** yang disimpan di `localStorage` browser dan belum terhubung ke database MySQL, Stripe, atau WhatsApp API.
+## Catatan
+- Login, registrasi, profil, booking, dan pembayaran (simulator) sudah memakai backend Laravel + MySQL.
+- Katalog guide, chat, dashboard guide/admin masih memakai **mock data** di `localStorage` browser (`public/js/mock-data.js`).
+- Notifikasi booking baru tersimpan jika tabel `user_notifications` sudah ada (dari branch notifikasi); jika belum, dilewati tanpa error.

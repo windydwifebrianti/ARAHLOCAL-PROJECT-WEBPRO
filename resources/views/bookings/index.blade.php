@@ -14,7 +14,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
       <div>
         <h1 class="h2 text-al-primary mb-1" data-i18n="bookings.title">Riwayat Pemesanan Saya</h1>
-        <p class="text-al-muted mb-0" data-i18n="bookings.subtitle">Pantau status reservasi aktif, lihat ringkasan pembayaran simulasi, atau berikan ulasan untuk perjalanan yang telah selesai.</p>
+        <p class="text-al-muted mb-0">Pantau status reservasi, selesaikan pembayaran, batalkan booking, atau beri ulasan untuk perjalanan yang telah selesai.</p>
       </div>
       <a href="{{ url('/guides') }}" class="btn btn-al-primary btn-sm">
         <i class="bi bi-plus-lg"></i> <span data-i18n="nav.find_guide">Cari Pemandu Baru</span>
@@ -25,96 +25,88 @@
 
 <section class="py-4 py-lg-5">
   <div class="container">
-    <!-- Filter Tabs -->
+
+    <!-- Filter status -->
     <div class="al-tabs mb-4" role="tablist">
-      <button type="button" class="al-tab-btn active js-bk-filter" data-status="all" data-i18n="bookings.filter_all">Semua</button>
-      <button type="button" class="al-tab-btn js-bk-filter" data-status="pending" data-i18n="bookings.filter_pending">Menunggu</button>
-      <button type="button" class="al-tab-btn js-bk-filter" data-status="confirmed" data-i18n="bookings.filter_confirmed">Dikonfirmasi</button>
-      <button type="button" class="al-tab-btn js-bk-filter" data-status="completed" data-i18n="bookings.filter_completed">Selesai</button>
-      <button type="button" class="al-tab-btn js-bk-filter" data-status="cancelled" data-i18n="bookings.filter_cancelled">Dibatalkan</button>
+      @foreach ($tabs as $key => $label)
+        <a href="{{ route('bookings.index', $key === 'all' ? [] : ['status' => $key]) }}"
+           class="al-tab-btn text-decoration-none {{ $filter === $key ? 'active' : '' }}">{{ $label }}</a>
+      @endforeach
     </div>
 
-    <div id="alBookingsContainer" class="d-flex flex-column gap-3"></div>
+    <div id="alBookingsContainer" class="d-flex flex-column gap-3">
+      @forelse ($bookings as $b)
+        <div class="al-card p-4" data-booking-code="{{ $b['code'] }}">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom border-al">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="al-badge {{ $b['status_class'] }}"><i class="bi {{ $b['status_icon'] }}"></i>{{ $b['status_label'] }}</span>
+              <span class="al-badge al-badge-cream">{{ $b['code'] }}</span>
+              <span class="small text-al-muted"><i class="bi bi-credit-card me-1"></i>{{ $b['payment_label'] }}</span>
+            </div>
+            <div class="fw-bold text-al-primary fs-5">{{ $b['total_formatted'] }}</div>
+          </div>
+
+          <div class="row align-items-center g-3">
+            <div class="col-lg-7 d-flex align-items-center gap-3">
+              <img src="{{ $b['guide']['photo'] }}" onerror="this.onerror=null;this.src='{{ \App\Support\BookingLabels::fallbackPhoto() }}'" alt="{{ $b['guide']['name'] }}" class="rounded-3 flex-shrink-0" style="width:72px;height:72px;object-fit:cover;">
+              <div>
+                <h5 class="fs-6 mb-1 text-al-primary"><a href="{{ $b['guide']['url'] }}" class="text-decoration-none">{{ $b['guide']['name'] }}</a></h5>
+                <div class="small text-al-muted"><i class="bi bi-geo-alt me-1 text-al-secondary"></i>{{ $b['guide']['region'] }}</div>
+                <div class="small text-al-muted mt-1">
+                  <i class="bi bi-calendar-event me-1"></i>{{ $b['date_label'] }} • {{ $b['start_time'] }}–{{ $b['end_time'] }} {{ $b['timezone_short'] }}
+                  • {{ $b['duration_hours'] }} jam • {{ $b['guests'] }} peserta
+                </div>
+                @if ($b['status'] === 'pending' && $b['seconds_left'] !== null)
+                  <div class="small text-warning-emphasis mt-1">
+                    <i class="bi bi-hourglass-split me-1"></i>Bayar sebelum <span class="js-countdown" data-seconds="{{ $b['seconds_left'] }}">--:--</span>
+                  </div>
+                @endif
+              </div>
+            </div>
+
+            <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
+              <a href="{{ $b['urls']['show'] }}" class="btn btn-al-cream btn-sm"><i class="bi bi-receipt"></i> Detail</a>
+
+              @if ($b['can_pay'])
+                <a href="{{ $b['urls']['pay'] }}" class="btn btn-al-primary btn-sm"><i class="bi bi-wallet2"></i> Bayar Sekarang</a>
+              @endif
+
+              @if ($b['can_cancel'])
+                <button type="button" class="btn btn-outline-danger btn-sm js-bk-cancel" data-code="{{ $b['code'] }}"><i class="bi bi-x-circle"></i> Batalkan</button>
+              @endif
+
+              @if ($b['can_review'])
+                <a href="{{ $b['review_url'] }}" class="btn btn-al-primary btn-sm"><i class="bi bi-star-fill"></i> Beri Ulasan</a>
+              @endif
+
+              @if (in_array($b['status'], ['completed', 'cancelled', 'expired'], true))
+                <a href="{{ $b['urls']['rebook'] }}" class="btn btn-al-secondary btn-sm">Pesan Lagi</a>
+              @endif
+            </div>
+          </div>
+        </div>
+      @empty
+        <div class="al-empty-state">
+          <div class="al-kpi-icon mx-auto mb-3"><i class="bi bi-calendar-x"></i></div>
+          <h5 class="text-al-primary mb-2">Belum ada riwayat booking pada kategori ini</h5>
+          <p class="small text-al-muted mb-3">Mulai eksplorasi pemandu lokal terverifikasi untuk merencanakan perjalanan Anda.</p>
+          <a href="{{ url('/guides') }}" class="btn btn-al-primary btn-sm">Cari Pemandu</a>
+        </div>
+      @endforelse
+    </div>
+
+    @if ($bookings->hasPages())
+      <div class="mt-4 d-flex justify-content-center">
+        {{ $bookings->links('pagination::bootstrap-5') }}
+      </div>
+    @endif
   </div>
 </section>
 
-<!-- Modal Detail Booking -->
-<div class="modal fade" id="bkDetailModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-      <div class="modal-header bg-al-primary text-white">
-        <h6 class="modal-title fw-bold text-white"><i class="bi bi-receipt me-2"></i>Detail Pemesanan &amp; E-Invoice (Simulasi)</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body p-4" id="bkDetailBody"></div>
-      <div class="modal-footer bg-al-cream-soft border-top border-al">
-        <button type="button" class="btn btn-al-cream btn-sm" data-bs-dismiss="modal" data-i18n="common.close">Tutup</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal Pembatalan Booking -->
-<div class="modal fade" id="bkCancelModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow-lg">
-      <div class="modal-header bg-danger text-white">
-        <h6 class="modal-title fw-bold text-white"><i class="bi bi-x-circle me-2"></i>Batalkan Reservasi (Simulasi)</h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body p-4">
-        <p class="small text-al-muted mb-2">Anda akan membatalkan booking <strong id="bkCancelCode"></strong>.</p>
-        <div class="p-3 rounded-3 bg-al-cream small mb-3" data-i18n="checkout.cancel_policy">
-          Kebijakan Pembatalan: Gratis pembatalan hingga 48 jam sebelum tur dimulai (refund 100%).
-        </div>
-        <label class="al-label" for="bkCancelReason">Alasan Pembatalan</label>
-        <textarea id="bkCancelReason" rows="2" class="al-textarea" placeholder="Contoh: Perubahan jadwal penerbangan..."></textarea>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-al-cream btn-sm" data-bs-dismiss="modal">Kembali</button>
-        <button type="button" id="bkConfirmCancelBtn" class="btn btn-al-danger btn-sm">Ya, Batalkan &amp; Ajukan Refund</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal Rating & Review -->
-<div class="modal fade" id="bkReviewModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow-lg">
-      <div class="modal-header bg-al-cream border-bottom border-al">
-        <h6 class="modal-title fw-bold text-al-primary"><i class="bi bi-star-fill al-rating-star me-2"></i>Berikan Rating &amp; Ulasan</h6>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <form id="bkReviewForm">
-        <div class="modal-body p-4">
-          <div class="small text-al-muted mb-3">Bagikan pengalaman perjalanan Anda bersama <strong id="bkReviewGuideName" class="text-al-primary"></strong>.</div>
-          <div class="mb-3">
-            <label class="al-label">Pilih Rating</label>
-            <div class="d-flex gap-2 fs-3" id="bkStarPicker">
-              <i class="bi bi-star-fill al-rating-star js-star-pick" data-val="1" style="cursor:pointer;"></i>
-              <i class="bi bi-star-fill al-rating-star js-star-pick" data-val="2" style="cursor:pointer;"></i>
-              <i class="bi bi-star-fill al-rating-star js-star-pick" data-val="3" style="cursor:pointer;"></i>
-              <i class="bi bi-star-fill al-rating-star js-star-pick" data-val="4" style="cursor:pointer;"></i>
-              <i class="bi bi-star-fill al-rating-star js-star-pick" data-val="5" style="cursor:pointer;"></i>
-            </div>
-            <input type="hidden" id="bkReviewRatingVal" value="5">
-          </div>
-          <div class="mb-2">
-            <label class="al-label" for="bkReviewText">Ulasan Anda</label>
-            <textarea id="bkReviewText" rows="3" class="al-textarea" placeholder="Ceritakan keramahan pemandu, rute, dan pengalaman terbaik Anda..." required></textarea>
-          </div>
-        </div>
-        <div class="modal-footer bg-al-cream-soft">
-          <button type="button" class="btn btn-al-cream btn-sm" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-al-primary btn-sm">Kirim Ulasan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
+@include('bookings._cancel_modal')
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/booking-utils.js') }}"></script>
 <script src="{{ asset('js/bookings.js') }}"></script>
 @endpush

@@ -95,20 +95,27 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        $request->session()->regenerate();
-
+        // Akun nonaktif: batalkan login SEBELUM sesi dipakai lebih lanjut.
         if (Auth::user()->account_status !== 'active') {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
             return redirect()->route('login')
-                ->withErrors(['email' => 'Akun tidak aktif.']);
+                ->withErrors(['email' => 'Akun tidak aktif. Hubungi administrator.'])
+                ->onlyInput('email');
         }
 
-        return match (Auth::user()->role) {
-            'admin' => redirect()->route('admin.dashboard'),
-            'guide' => redirect()->route('guide.dashboard'),
-            default => redirect()->route('profile'),
+        $request->session()->regenerate();
+
+        $default = match (Auth::user()->role) {
+            'admin' => route('admin.dashboard'),
+            'guide' => route('guide.dashboard'),
+            default => route('profile'),
         };
+
+        // Kembali ke halaman yang tadi dituju (mis. /booking/3) bila ada.
+        return redirect()->intended($default);
     }
 
     public function logout(Request $request)

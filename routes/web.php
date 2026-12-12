@@ -2,9 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 
 // Public pages
 Route::get('/', fn() => view('home.index'))->name('home');
+
 Route::get('/about', fn() => view('about.index'))->name('about');
 
 Route::get('/guides', fn() => view('guides.index'))
@@ -16,11 +18,12 @@ Route::get('/guides/{id}', function ($id) {
 
 // Guest only
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:login')
         ->name('login.store');
 
     Route::get('/register', [AuthController::class, 'showRegister'])
@@ -32,30 +35,34 @@ Route::middleware('guest')->group(function () {
 
 // Authenticated users
 Route::middleware('auth')->group(function () {
+
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    Route::get('/profile', fn() => view('profile.index'))
+    Route::get('/profile', [ProfileController::class, 'index'])
         ->name('profile');
 
-    Route::get('/bookings', fn() => view('bookings.index'))
-        ->name('bookings.index');
-
-    Route::get('/booking/{id?}', function ($id = null) {
-        return view('booking.checkout', [
-            'guideId' => $id ?? '1'
-        ]);
-    })->name('booking.checkout');
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
 });
 
 // Guide
-Route::middleware(['auth', 'role:guide'])->prefix('guide')->group(function () {
-    Route::get('/dashboard', fn() => view('guide.dashboard'))
-        ->name('guide.dashboard');
-});
+Route::middleware(['auth', 'role:guide'])
+    ->prefix('guide')
+    ->group(function () {
+
+        Route::get('/dashboard', fn() => view('guide.dashboard'))
+            ->name('guide.dashboard');
+    });
 
 // Admin
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
-    Route::get('/dashboard', fn() => view('admin.dashboard'))
-        ->name('admin.dashboard');
-});
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->group(function () {
+
+        Route::get('/dashboard', fn() => view('admin.dashboard'))
+            ->name('admin.dashboard');
+    });
+
+// Booking Payment routes
+require __DIR__ . '/booking_payment.php';

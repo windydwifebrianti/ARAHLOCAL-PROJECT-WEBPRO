@@ -1,79 +1,179 @@
 <nav class="navbar navbar-expand-lg al-navbar">
-  <div class="container">
-    <!-- Logo Resmi ARAHLOCAL (Full di desktop, tetap proporsional di mobile) -->
-    <a class="navbar-brand al-navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-      <img src="{{ asset('logo/arahlocal-full.png') }}" alt="ARAHLOCAL Logo" class="d-none d-sm-block">
-      <img src="{{ asset('logo/arahlocal-symbol.png') }}" alt="ARAHLOCAL" class="d-sm-none" style="height:32px;">
-    </a>
+    <div class="container">
 
-    <!-- Mobile Quick Actions + Toggler -->
-    <div class="d-flex align-items-center gap-2 d-lg-none">
-      <div class="al-lang-switcher" role="group" aria-label="Language switcher">
-        <button type="button" class="al-lang-btn active" data-lang="id">ID</button>
-        <button type="button" class="al-lang-btn" data-lang="en">EN</button>
-      </div>
-      <button class="navbar-toggler border-al" type="button" data-bs-toggle="collapse" data-bs-target="#alMainNavbar" aria-controls="alMainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-    </div>
+        <!-- Logo -->
+        <a class="navbar-brand al-navbar-brand d-flex align-items-center" href="{{ route('home') }}">
+            <img src="{{ asset('logo/arahlocal-full.png') }}"
+                 alt="ARAHLOCAL Logo"
+                 class="d-none d-sm-block">
 
-    <div class="collapse navbar-collapse" id="alMainNavbar">
-      <!-- Center Navigation -->
-      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 mt-3 mt-lg-0">
-        <li class="nav-item">
-          <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'home' ? 'active' : '' }}" href="{{ url('/') }}" data-i18n="nav.home">Beranda</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'guides' ? 'active' : '' }}" href="{{ url('/guides') }}" data-i18n="nav.find_guide">Cari Pemandu</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'about' ? 'active' : '' }}" href="{{ url('/about') }}" data-i18n="nav.about">Tentang Kami</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'bookings' ? 'active' : '' }}" href="{{ url('/bookings') }}" data-i18n="nav.bookings">Riwayat Booking</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link al-nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.demo_portals">Portal Demo</a>
-          <ul class="dropdown-menu border-al shadow-sm rounded-3">
-            <li><a class="dropdown-item py-2" href="{{ url('/profile') }}"><i class="bi bi-person-circle me-2 text-al-primary"></i><span data-i18n="nav.profile">Profil Saya</span></a></li>
-            <li><a class="dropdown-item py-2" href="{{ url('/guide/dashboard') }}"><i class="bi bi-compass me-2 text-al-primary"></i><span data-i18n="nav.guide_dash">Dashboard Pemandu</span></a></li>
-            <li><a class="dropdown-item py-2" href="{{ url('/admin/dashboard') }}"><i class="bi bi-shield-check me-2 text-al-primary"></i><span data-i18n="nav.admin_dash">Dashboard Admin</span></a></li>
-          </ul>
-        </li>
-      </ul>
-
-      <!-- Right Actions -->
-      <div class="d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 mt-2 mt-lg-0">
-        <!-- Language Switcher Desktop -->
-        <div class="al-lang-switcher d-none d-lg-inline-flex flex-shrink-0" role="group" aria-label="Language switcher">
-          <button type="button" class="al-lang-btn active" data-lang="id">ID</button>
-          <button type="button" class="al-lang-btn" data-lang="en">EN</button>
-        </div>
-
-        <!-- Notification Bell Dropdown -->
-        <div class="dropdown flex-shrink-0">
-          <button class="al-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
-            <i class="bi bi-bell"></i>
-            <span id="alNotifDot" class="al-notif-dot"></span>
-          </button>
-          <div class="dropdown-menu dropdown-menu-end border-al shadow-md rounded-4 p-0 overflow-hidden" style="width:320px;">
-            <div class="d-flex justify-content-between align-items-center px-3 py-2 bg-al-cream border-bottom border-al">
-              <span class="fw-bold small text-al-primary"><span data-i18n="nav.notifications">Notifikasi</span> (<span id="alNotifCount">2</span>)</span>
-              <a href="#" id="alMarkNotifReadBtn" class="small text-al-secondary" data-i18n="nav.mark_all_read">Tandai semua dibaca</a>
-            </div>
-            <div id="alNotifList" style="max-height:280px;overflow-y:auto;"></div>
-          </div>
-        </div>
-
-        <a href="{{ url('/login') }}" class="btn btn-al-outline btn-sm px-3 text-nowrap" data-i18n="nav.sign_in">Masuk</a>
-        <a href="{{ url('/register') }}" class="btn btn-al-primary btn-sm px-3 text-nowrap" data-i18n="nav.sign_up">Daftar</a>
-
-        <!-- Traveler Profile Quick Access -->
-        <a href="{{ url('/profile') }}" class="d-inline-flex align-items-center gap-2 p-1 pe-xxl-2 rounded-pill border border-al bg-white flex-shrink-0" title="Profil Saya">
-          <img id="alNavUserAvatar" src="{{ asset('images/avatars/traveler-raditya.jpg') }}" alt="User" class="rounded-circle" style="width:30px;height:30px;object-fit:cover;">
-          <span id="alNavUserName" class="small fw-semibold text-dark d-none d-xxl-inline text-nowrap">Raditya Pratama</span>
+            <img src="{{ asset('logo/arahlocal-symbol.png') }}"
+                 alt="ARAHLOCAL"
+                 class="d-sm-none"
+                 style="height:32px;">
         </a>
-      </div>
+
+        <!-- Mobile Actions -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+            <div class="al-lang-switcher" role="group" aria-label="Language switcher">
+                <button type="button" class="al-lang-btn active" data-lang="id">ID</button>
+                <button type="button" class="al-lang-btn" data-lang="en">EN</button>
+            </div>
+
+            <button class="navbar-toggler border-al"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#alMainNavbar"
+                    aria-controls="alMainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="alMainNavbar">
+
+            <!-- Navigation -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 mt-3 mt-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'home' ? 'active' : '' }}"
+                       href="{{ route('home') }}"
+                       data-i18n="nav.home">
+                        Beranda
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'guides' ? 'active' : '' }}"
+                       href="{{ url('/guides') }}"
+                       data-i18n="nav.find_guide">
+                        Cari Pemandu
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'about' ? 'active' : '' }}"
+                       href="{{ route('about') }}"
+                       data-i18n="nav.about">
+                        Tentang Kami
+                    </a>
+                </li>
+
+                @auth
+                    <li class="nav-item">
+                        <a class="nav-link al-nav-link {{ ($activeNav ?? '') === 'bookings' ? 'active' : '' }}"
+                           href="{{ url('/bookings') }}"
+                           data-i18n="nav.bookings">
+                            Riwayat Booking
+                        </a>
+                    </li>
+                @endauth
+
+                @guest
+                    <li class="nav-item">
+                        <a class="nav-link al-nav-link"
+                           href="{{ url('/guides') }}">
+                            Jelajahi Pemandu
+                        </a>
+                    </li>
+                @endguest
+
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 mt-2 mt-lg-0">
+
+                <!-- Language Switcher -->
+                <div class="al-lang-switcher d-none d-lg-inline-flex flex-shrink-0"
+                     role="group"
+                     aria-label="Language switcher">
+                    <button type="button" class="al-lang-btn active" data-lang="id">ID</button>
+                    <button type="button" class="al-lang-btn" data-lang="en">EN</button>
+                </div>
+
+                @guest
+                    <!-- Guest Menu -->
+                    <a href="{{ route('login') }}"
+                       class="btn btn-al-outline btn-sm px-3 text-nowrap"
+                       data-i18n="nav.sign_in">
+                        Masuk
+                    </a>
+
+                    <a href="{{ route('register') }}"
+                       class="btn btn-al-primary btn-sm px-3 text-nowrap"
+                       data-i18n="nav.sign_up">
+                        Daftar
+                    </a>
+                @endguest
+
+                @auth
+                    <!-- Authenticated User Menu -->
+                    <div class="dropdown">
+                        <button class="btn p-1 pe-3 rounded-pill border border-al bg-white d-flex align-items-center gap-2"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+
+                            <span class="rounded-circle bg-al-primary text-white d-inline-flex align-items-center justify-content-center"
+                                  style="width:34px;height:34px;">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+
+                            <span class="small fw-semibold text-dark">
+                                {{ auth()->user()->name }}
+                            </span>
+
+                            <i class="bi bi-chevron-down small"></i>
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end border-al shadow-sm rounded-3">
+
+                            <li>
+                                <a class="dropdown-item py-2"
+                                   href="{{ route('profile') }}">
+                                    <i class="bi bi-person-circle me-2 text-al-primary"></i>
+                                    Profil Saya
+                                </a>
+                            </li>
+
+                            @if(auth()->user()->role === 'guide')
+                                <li>
+                                    <a class="dropdown-item py-2"
+                                       href="{{ route('guide.dashboard') }}">
+                                        <i class="bi bi-compass me-2 text-al-primary"></i>
+                                        Dashboard Pemandu
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if(auth()->user()->role === 'admin')
+                                <li>
+                                    <a class="dropdown-item py-2"
+                                       href="{{ route('admin.dashboard') }}">
+                                        <i class="bi bi-shield-check me-2 text-al-primary"></i>
+                                        Dashboard Admin
+                                    </a>
+                                </li>
+                            @endif
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item py-2 text-danger">
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Keluar
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+                    </div>
+                @endauth
+
+            </div>
+        </div>
     </div>
-  </div>
 </nav>

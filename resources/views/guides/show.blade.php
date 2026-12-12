@@ -175,7 +175,7 @@
             <!-- Date -->
             <div class="mb-3">
               <label class="al-label" for="bpDateInput" data-i18n="profile_guide.select_date">Tanggal Ekspedisi</label>
-              <input type="date" id="bpDateInput" class="al-input" value="2026-12-12">
+              <input type="date" id="bpDateInput" class="al-input" value="{{ now('Asia/Jakarta')->toDateString() }}" min="{{ now('Asia/Jakarta')->toDateString() }}">
             </div>
 
             <!-- Duration & Time Slot -->
