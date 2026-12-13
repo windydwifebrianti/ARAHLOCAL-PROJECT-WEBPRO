@@ -15,7 +15,9 @@
         </p>
         <div class="d-flex flex-wrap gap-2">
           <a href="{{ url('/guides') }}" class="btn btn-al-primary" data-i18n="home.cta_traveler_btn">Mulai Jelajahi Pemandu</a>
-          <a href="{{ url('/register?role=guide') }}" class="btn btn-al-outline" data-i18n="home.cta_guide_btn">Daftar Sebagai Pemandu</a>
+          <a href="{{ url('/guides') }}" class="btn btn-al-outline">
+    Lihat Profil Pemandu
+</a>
         </div>
       </div>
       <div class="col-lg-6">
@@ -130,7 +132,7 @@
           <span class="al-badge al-badge-verified mb-3" data-i18n="home.cta_guide_badge">Untuk Pemandu Lokal</span>
           <h3 class="text-al-primary mb-2" data-i18n="home.cta_guide_title">Apakah Anda Pemandu Wisata Lokal Indonesia?</h3>
           <p class="text-al-muted mb-4" data-i18n="home.cta_guide_desc">Bergabung bersama ratusan pemandu bersertifikat, atur tarif dan jadwal sendiri, dan bagikan budaya daerahmu ke wisatawan dunia.</p>
-          <a href="{{ url('/register?role=guide') }}" class="btn btn-al-primary px-4"><span data-i18n="home.cta_guide_btn">Daftar Sebagai Pemandu</span> <i class="bi bi-briefcase ms-1"></i></a>
+          <a href="{{ url('/guides') }}" class="btn btn-al-primary px-4"><span>Lihat Profil Pemandu</span><i class="bi bi-arrow-right ms-1"></i></a>
         </div>
       </div>
     </div>

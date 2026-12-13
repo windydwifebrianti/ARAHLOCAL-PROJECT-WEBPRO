@@ -28,39 +28,227 @@
 </div>
 
 <!-- Modal Pusat Bantuan & Pelaporan -->
-<div class="modal fade" id="alSupportModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
-      <div class="modal-header bg-al-cream border-bottom border-al">
-        <h6 class="modal-title fw-bold text-al-primary"><i class="bi bi-headset me-2"></i><span data-i18n="nav.support">Pusat Bantuan &amp; Pelaporan</span></h6>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <form id="alSupportForm">
-        <div class="modal-body p-4">
-          <p class="small text-al-muted mb-3">Sampaikan pertanyaan terkait booking, permintaan rekomendasi pemandu, atau laporkan kendala layanan. Laporan Anda juga akan tampil pada panel Admin Dashboard.</p>
-          <div class="mb-3">
-            <label class="al-label" for="alSupportCategory">Kategori</label>
-            <select id="alSupportCategory" class="al-select">
-              <option value="Bantuan Booking">Bantuan Booking &amp; Jadwal</option>
-              <option value="Rekomendasi Pemandu">Rekomendasi Pemandu Khusus</option>
-              <option value="Bantuan Refund">Pembatalan &amp; Simulasi Refund</option>
-              <option value="Pelanggaran Layanan">Pelaporan Pelanggaran / Keluhan</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label class="al-label" for="alSupportSubject">Subjek / Pihak Terkait</label>
-            <input type="text" id="alSupportSubject" class="al-input" placeholder="Contoh: Pertanyaan jadwal Ubud / ID Booking..." required>
-          </div>
-          <div class="mb-2">
-            <label class="al-label" for="alSupportDesc">Deskripsi Detail</label>
-            <textarea id="alSupportDesc" rows="3" class="al-textarea" placeholder="Ceritakan kendala atau kebutuhan Anda..." required></textarea>
-          </div>
+
+<!-- Modal Pusat Bantuan & Pelaporan -->
+<div
+    class="modal fade"
+    id="alSupportModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+
+            <!-- Header -->
+            <div class="modal-header bg-al-cream border-bottom border-al">
+
+                <h6 class="modal-title fw-bold text-al-primary">
+
+                    <i class="bi bi-headset me-2"></i>
+                    Pusat Bantuan & Pelaporan
+
+                </h6>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+            <!-- Form Support Ticket -->
+            <form
+                id="alServerSupportForm"
+                method="POST"
+                action="{{ route('support-tickets.store') }}"
+            >
+
+                @csrf
+
+                <div class="modal-body p-4">
+
+                    <!-- Success Message -->
+                    @if (session('support_ticket_success'))
+
+                        <div
+                            id="alSupportSuccess"
+                            class="alert alert-success small"
+                        >
+
+                            {{ session('support_ticket_success') }}
+
+                        </div>
+
+                    @endif
+
+                    <!-- Validation Errors -->
+                    @if ($errors->hasAny(['category', 'subject', 'description']))
+
+                        <div
+                            id="alSupportErrors"
+                            class="alert alert-danger small"
+                        >
+
+                            <strong>Laporan gagal dikirim:</strong>
+
+                            <ul class="mb-0 mt-2">
+
+                                @foreach ($errors->getBag('default')->get('category') as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+
+                                @foreach ($errors->getBag('default')->get('subject') as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+
+                                @foreach ($errors->getBag('default')->get('description') as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+
+                            </ul>
+
+                        </div>
+
+                    @endif
+
+                    <p class="small text-al-muted mb-3">
+
+                        Sampaikan pertanyaan terkait booking,
+                        permintaan rekomendasi pemandu, atau
+                        laporkan kendala layanan ARAHLOCAL.
+
+                    </p>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+
+                        <label
+                            class="al-label"
+                            for="alServerSupportCategory"
+                        >
+                            Kategori
+                        </label>
+
+                        <select
+                            id="alServerSupportCategory"
+                            name="category"
+                            class="al-select"
+                            required
+                        >
+
+                            <option value="">
+                                Pilih kategori laporan
+                            </option>
+
+                            <option
+                                value="Bantuan Booking"
+                                @selected(old('category') === 'Bantuan Booking')
+                            >
+                                Bantuan Booking & Jadwal
+                            </option>
+
+                            <option
+                                value="Rekomendasi Pemandu"
+                                @selected(old('category') === 'Rekomendasi Pemandu')
+                            >
+                                Rekomendasi Pemandu
+                            </option>
+
+                            <option
+                                value="Bantuan Refund"
+                                @selected(old('category') === 'Bantuan Refund')
+                            >
+                                Pembatalan & Refund
+                            </option>
+
+                            <option
+                                value="Pelanggaran Layanan"
+                                @selected(old('category') === 'Pelanggaran Layanan')
+                            >
+                                Pelaporan Pelanggaran / Keluhan
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="mb-3">
+
+                        <label
+                            class="al-label"
+                            for="alServerSupportSubject"
+                        >
+                            Subjek Laporan
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alServerSupportSubject"
+                            name="subject"
+                            class="al-input"
+                            maxlength="150"
+                            value="{{ old('subject') }}"
+                            placeholder="Contoh: Pertanyaan jadwal Ubud"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-2">
+
+                        <label
+                            class="al-label"
+                            for="alServerSupportDesc"
+                        >
+                            Deskripsi Detail
+                        </label>
+
+                        <textarea
+                            id="alServerSupportDesc"
+                            name="description"
+                            rows="4"
+                            maxlength="3000"
+                            class="al-textarea"
+                            placeholder="Ceritakan kendala atau kebutuhan Anda..."
+                            required
+                        >{{ old('description') }}</textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="modal-footer border-top border-al bg-al-cream-soft">
+
+                    <button
+                        type="button"
+                        class="btn btn-al-cream btn-sm"
+                        data-bs-dismiss="modal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-al-primary btn-sm"
+                    >
+
+                        <i class="bi bi-send me-1"></i>
+                        Kirim Laporan
+
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
-        <div class="modal-footer border-top border-al bg-al-cream-soft">
-          <button type="button" class="btn btn-al-cream btn-sm" data-bs-dismiss="modal" data-i18n="common.cancel">Batal</button>
-          <button type="submit" class="btn btn-al-primary btn-sm" data-i18n="common.submit">Kirim Laporan</button>
-        </div>
-      </form>
+
     </div>
-  </div>
 </div>
+

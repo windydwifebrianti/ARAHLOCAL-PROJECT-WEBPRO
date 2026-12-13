@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="al-user-name" content="{{ auth()->user()->name ?? '' }}">
+  <meta name="al-auth" content="{{ auth()->check() ? '1' : '0' }}">
+  <meta name="al-favorites" content="{{ auth()->check() ? \App\Models\Favorite::where('user_id', auth()->id())->pluck('guide_id')->toJson() : '[]' }}">
   <title>@yield('title', 'ARAHLOCAL — Temukan Pemandu Wisata Lokal Indonesia')</title>
   <link rel="icon" type="image/x-icon" href="{{ asset('logo/favicon.ico') }}">
 
@@ -49,7 +51,10 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ asset('js/language.js') }}"></script>
   <script src="{{ asset('js/mock-data.js') }}"></script>
-  <script src="{{ asset('js/app.js') }}"></script>
-  @stack('scripts')
+ <script src="{{ asset('js/app.js') }}"></script>
+ <script src="{{ asset('js/notification.js') }}"></script>
+ <script src="{{ asset('js/support-ticket.js') }}"></script>
+
+@stack('scripts')
 </body>
 </html>

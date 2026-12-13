@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\GuideProfile;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -18,6 +19,7 @@ class GuideController extends Controller
     {
         $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
+            'dest' => ['nullable', 'string', 'max:100'],
             'location' => ['nullable', 'array'],
             'location.*' => ['string', 'max:60'],
             'gender' => ['nullable', Rule::in(['all', 'male', 'female'])],
@@ -32,7 +34,7 @@ class GuideController extends Controller
             ->withReviewStats();
 
         // Pencarian berdasarkan nama atau lokasi
-        $keyword = trim((string) $request->input('q', ''));
+        $keyword = trim((string) ($request->input('q') ?? $request->input('dest', '')));
         if ($keyword !== '') {
             $like = $this->like($keyword);
 
@@ -126,7 +128,19 @@ class GuideController extends Controller
             ->limit(3)
             ->get();
 
+        // Booking selesai yang mau diulas (tautan "Beri Ulasan" dari detail booking)
+        $reviewBooking = null;
+        $code = request()->query('review_booking');
+        if (is_string($code) && auth()->check()) {
+            $candidate = Booking::where('booking_code', $code)
+                ->where('traveler_id', auth()->id())
+                ->where('guide_id', $guide->id)
+                ->first();
+            $reviewBooking = $candidate?->isReviewable() ? $candidate : null;
+        }
+
         return view('guides.show', [
+            'reviewBooking' => $reviewBooking,
             'guideId' => $guide->id,
             'guide' => $guide,
             'similarGuides' => $similarGuides,

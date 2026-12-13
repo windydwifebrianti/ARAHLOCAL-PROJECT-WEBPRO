@@ -113,41 +113,61 @@
     $('#bpProceedBookingBtn').attr('href', '/booking/' + currentGuide.id + '?' + qs);
   }
 
+  /**
+   * Data inti (identitas, tarif, rating, ulasan, guide serupa) berasal dari database
+   * dan sudah dirender oleh Blade. Atribut data-* di #alGuideProfileRoot dipakai
+   * untuk perhitungan booking di sisi browser.
+   */
+  function readDbGuide() {
+    const $root = $('#alGuideProfileRoot');
+    return {
+      id: Number($root.attr('data-guide-id')),
+      slug: $root.attr('data-guide-slug') || '',
+      name: $root.attr('data-guide-name') || '',
+      hourlyRate: Number($root.attr('data-hourly-rate')) || 0
+    };
+  }
+
+  /**
+   * Bagian yang belum punya tabel di repo (galeri, sertifikasi, bahasa, spesialisasi,
+   * inklusi, jadwal mingguan) sementara masih memakai data contoh dari mock-data.js,
+   * dicocokkan lewat slug. Hapus fungsi ini setelah tabelnya tersedia.
+   */
+  function findMockGuide(slug) {
+    const list = (window.ArahLocalData && window.ArahLocalData.GUIDES) || [];
+    return list.filter(function (x) { return x.slug === slug; })[0] || null;
+  }
+
   function renderGuideProfile() {
-    const id = $('#alGuideProfileRoot').attr('data-guide-id') || '1';
     const data = window.ArahLocalData;
     const i18n = window.ArahLocalI18n;
     const app = window.ArahLocalApp;
     const state = data.loadState();
 
-    currentGuide = data.getGuideById(id);
-    const g = currentGuide;
-    document.title = g.name + ' — ARAHLOCAL';
+    const db = readDbGuide();
+    const mock = findMockGuide(db.slug);
+    currentGuide = db;
+    const g = Object.assign({
+      languages: [], specialties: [], gallery: [], certifications: [],
+      inclusions: [], exclusions: [], weeklySlots: []
+    }, mock || {}, db);
 
-    $('#gpBreadcrumbName, #gpName').text(g.name);
-    $('#gpLicenseBadge').text(g.license);
-    $('#gpHeadlineBadge').text(i18n.pick(g.headline));
-    $('#gpVerifiedDot').toggle(g.verified);
-    $('#gpRating, #gpReviewScoreBig').text(g.rating.toFixed(2));
-    $('#gpReviewCount').text(g.reviewCount);
-    $('#gpReviewCountBig').text(g.reviewCount + ' ' + i18n.t('common.reviews'));
-    $('#gpRegion').text(g.region);
-    $('#gpTimezone').text(g.timezone);
-    $('#gpResponse').text(g.responseTime);
-    $('#gpExpYears').text(g.experienceYears);
-    $('#gpAvatarImg').attr('src', g.photo);
-    $('#gpCoverImg').attr('src', g.coverPhoto);
-    $('#gpSecondCoverImg').attr('src', g.gallery[0] || g.coverPhoto);
-    $('#gpQuote').text(i18n.pick(g.quote));
-    $('#gpOverview').text(i18n.pick(g.overview));
-    $('#gpChatTopBtn, #bpChatBtn').attr('data-open-chat', g.id);
+    document.title = db.name + ' — ARAHLOCAL';
 
-    // Rate
-    $('#bpRateIDR').text(app.formatIDR(g.hourlyRate));
-    $('#bpRateUSD').text('approx. ' + app.formatUSDApprox(g.hourlyRate) + ' ' + i18n.t('common.per_hour'));
+    if (mock) {
+      $('#gpTimezone').text(mock.timezone);
+      $('#gpResponse').text(mock.responseTime);
+      $('#gpCoverImg').attr('src', mock.coverPhoto);
+      $('#gpSecondCoverImg').attr('src', mock.gallery[0] || mock.coverPhoto);
+    }
+    $('#gpChatTopBtn, #bpChatBtn').attr('data-open-chat', db.id);
 
-    // Save state
-    const isFav = state.favorites.indexOf(g.id) !== -1;
+    // Rate (dari database)
+    $('#bpRateIDR').text(app.formatIDR(db.hourlyRate));
+    $('#bpRateUSD').text('approx. ' + app.formatUSDApprox(db.hourlyRate) + ' ' + i18n.t('common.per_hour'));
+
+    // Status favorit (dari database)
+    const isFav = app.isFavorite(db.id);
     $('#gpSaveBtn i').attr('class', isFav ? 'bi bi-heart-fill text-danger' : 'bi bi-heart');
     $('#gpSaveText').text(isFav ? i18n.t('profile_guide.saved') : i18n.t('profile_guide.save'));
 
@@ -192,48 +212,8 @@
       return '<li class="d-flex gap-2"><i class="bi bi-x text-danger fw-bold"></i><span>' + i18n.pick(x) + '</span></li>';
     }).join(''));
 
-    // Jadwal ketersediaan: data nyata dari backend (di-cache, tidak fetch ulang tiap render)
+    // Jadwal ketersediaan: data nyata dari backend
     renderAvailabilityGrid();
-
-    // Reviews
-    const guideReviews = state.reviews.filter(function (r) { return Number(r.guideId) === Number(g.id); });
-    const displayReviews = guideReviews.length ? guideReviews : state.reviews.slice(0, 2);
-    $('#gpReviewsList').html(displayReviews.map(function (r) {
-      const stars = '<i class="bi bi-star-fill al-rating-star"></i>'.repeat(r.rating);
-      return (
-        '<div class="p-3 rounded-3 bg-al-cream-soft border border-al">' +
-          '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
-            '<div class="d-flex align-items-center gap-2">' +
-              '<img src="' + r.avatar + '" alt="' + r.author + '" class="rounded-circle" style="width:38px;height:38px;object-fit:cover;">' +
-              '<div>' +
-                '<div class="fw-bold small">' + r.author + ' <span class="text-al-muted fw-normal">• ' + r.country + '</span></div>' +
-                '<div class="text-al-muted" style="font-size:11.5px;">' + r.date + ' • ' + r.tag + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="small">' + stars + '</div>' +
-          '</div>' +
-          '<p class="small text-al-muted mb-0">“' + r.text + '”</p>' +
-          (r.reply ? '<div class="mt-2 p-2 rounded-2 bg-white border-start border-3 small" style="border-color:var(--al-primary)!important;"><strong class="text-al-primary">' + g.name + ':</strong> ' + r.reply + '</div>' : '') +
-        '</div>'
-      );
-    }).join(''));
-
-    // Similar Guides
-    const similar = data.GUIDES.filter(function (x) { return x.id !== g.id; }).slice(0, 3);
-    $('#gpSimilarGrid').html(similar.map(function (s) {
-      return (
-        '<div class="col-md-4">' +
-          '<a href="/guides/' + s.id + '" class="d-flex align-items-center gap-3 p-3 rounded-3 bg-al-cream-soft border border-al text-decoration-none text-dark h-100">' +
-            '<img src="' + s.photo + '" alt="' + s.name + '" class="rounded-3 flex-shrink-0" style="width:54px;height:54px;object-fit:cover;">' +
-            '<div class="min-w-0">' +
-              '<div class="fw-bold small text-truncate">' + s.name + '</div>' +
-              '<div class="text-al-muted text-truncate" style="font-size:11.5px;">' + s.region + '</div>' +
-              '<div class="small fw-semibold text-al-primary"><i class="bi bi-star-fill al-rating-star me-1"></i>' + s.rating.toFixed(2) + ' • ' + app.formatIDR(s.hourlyRate) + '</div>' +
-            '</div>' +
-          '</a>' +
-        '</div>'
-      );
-    }).join(''));
 
     updateBookingCalculation();
   }
@@ -274,17 +254,7 @@
     });
 
     $('#gpSaveBtn').on('click', function () {
-      const state = window.ArahLocalData.loadState();
-      const idx = state.favorites.indexOf(currentGuide.id);
-      if (idx === -1) {
-        state.favorites.push(currentGuide.id);
-        window.ArahLocalApp.showToast('Pemandu disimpan ke favorit.');
-      } else {
-        state.favorites.splice(idx, 1);
-        window.ArahLocalApp.showToast('Pemandu dihapus dari favorit.', 'warning');
-      }
-      window.ArahLocalData.saveState(state);
-      renderGuideProfile();
+      window.ArahLocalApp.toggleFavorite(currentGuide.id).then(renderGuideProfile);
     });
 
     $(document).on('click', '.js-lightbox-img', function (e) {

@@ -271,7 +271,32 @@
                     </div>
 
                     {{-- Reviews --}}
-                    <div class="al-card p-4">
+                    <div class="al-card p-4" id="reviews">
+                        @if(session('success'))
+                            <div class="alert alert-success small">{{ session('success') }}</div>
+                        @endif
+                        @if(session('error') || $errors->hasAny(['rating', 'review_text']))
+                            <div class="alert alert-danger small">{{ session('error') ?? $errors->first() }}</div>
+                        @endif
+
+                        @if($reviewBooking)
+                            <form method="POST" action="{{ route('reviews.store', $reviewBooking->id) }}"
+                                  class="p-3 rounded-3 bg-al-cream-soft border border-al mb-3">
+                                @csrf
+                                <h3 class="h6 text-al-primary">Beri ulasan untuk booking {{ $reviewBooking->booking_code }}</h3>
+                                <label class="al-label" for="reviewRating">Rating</label>
+                                <select id="reviewRating" name="rating" class="al-select mb-2" required>
+                                    @foreach([5, 4, 3, 2, 1] as $star)
+                                        <option value="{{ $star }}" @selected((int) old('rating', 5) === $star)>{{ $star }} bintang</option>
+                                    @endforeach
+                                </select>
+                                <label class="al-label" for="reviewText">Ulasan</label>
+                                <textarea id="reviewText" name="review_text" class="al-input mb-2" rows="3"
+                                          minlength="5" maxlength="2000" required>{{ old('review_text') }}</textarea>
+                                <button type="submit" class="btn btn-al-primary btn-sm">Kirim Ulasan</button>
+                            </form>
+                        @endif
+
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
                                 <h2 class="h5 mb-1 text-al-primary">
@@ -320,6 +345,14 @@
                                     <p class="small mb-0">
                                         {{ $review->review_text }}
                                     </p>
+
+                                    @if(auth()->check() && (int) $review->user_id === (int) auth()->id())
+                                        <form method="POST" action="{{ route('reviews.destroy', $review->id) }}" class="mt-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-link btn-sm p-0 text-danger">Hapus ulasan saya</button>
+                                        </form>
+                                    @endif
 
                                     @if($review->guide_response)
                                         <div class="mt-3 p-3 rounded-3 bg-al-cream-soft small">

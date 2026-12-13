@@ -27,7 +27,7 @@
         <div class="col-lg-10 col-md-9">
           <div class="al-search-field">
             <label for="filterKeyword"><i class="bi bi-search me-1 text-al-primary"></i><span data-i18n="hero.search_dest_label">Destinasi / Kawasan / Nama</span></label>
-            <input type="text" id="filterKeyword" name="q" value="{{ request('q') }}" maxlength="100" placeholder="Bali, Ubud, Yogyakarta, Labuan Bajo, Wayan...">
+            <input type="text" id="filterKeyword" name="q" value="{{ request('q', request('dest')) }}" maxlength="100" placeholder="Bali, Ubud, Yogyakarta, Labuan Bajo, Wayan...">
           </div>
         </div>
         <div class="col-lg-2 col-md-3 d-grid">

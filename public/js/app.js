@@ -198,12 +198,53 @@
     $box.scrollTop($box[0] ? $box[0].scrollHeight : 0);
   }
 
-  function syncNavbarUser() {
-    const state = window.ArahLocalData.loadState();
-    if (state.user && state.user.loggedIn) {
-      $('#alNavUserName').text(state.user.name);
-      $('#alNavUserAvatar').attr('src', state.user.avatar);
+  // Nama di navbar dirender server (Laravel), jangan ditimpa data contoh.
+  function syncNavbarUser() {}
+
+  // ---------- Favorit (tersimpan di database) ----------
+  function metaContent(name) {
+    return $('meta[name="' + name + '"]').attr('content') || '';
+  }
+
+  let favorites = [];
+  try { favorites = JSON.parse(metaContent('al-favorites') || '[]').map(Number); } catch (err) { favorites = []; }
+
+  function isFavorite(id) {
+    return favorites.indexOf(Number(id)) !== -1;
+  }
+
+  function paintFavorites() {
+    $('[data-fav-guide]').each(function () {
+      const fav = isFavorite($(this).attr('data-fav-guide'));
+      $(this).toggleClass('is-fav', fav).find('i')
+        .toggleClass('bi-heart-fill', fav).toggleClass('bi-heart', !fav);
+    });
+  }
+
+  function toggleFavorite(id) {
+    if (metaContent('al-auth') !== '1') {
+      window.location.href = '/login';
+      return Promise.resolve();
     }
+    const remove = isFavorite(id);
+    const body = new URLSearchParams();
+    if (remove) body.append('_method', 'DELETE');
+
+    return fetch('/guides/' + id + '/favorite', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': metaContent('csrf-token') },
+      credentials: 'same-origin',
+      body: body
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      favorites = remove
+        ? favorites.filter(function (x) { return x !== Number(id); })
+        : favorites.concat(Number(id));
+      paintFavorites();
+      showToast(remove ? 'Pemandu dihapus dari favorit.' : 'Pemandu ditambahkan ke daftar favorit.', remove ? 'warning' : undefined);
+    }).catch(function () {
+      showToast('Favorit gagal disimpan. Muat ulang halaman lalu coba lagi.', 'error');
+    });
   }
 
   $(function () {
@@ -230,20 +271,9 @@
     // Favorite toggle across all cards
     $(document).on('click', '[data-fav-guide]', function (e) {
       e.preventDefault();
-      const id = Number($(this).attr('data-fav-guide'));
-      const state = window.ArahLocalData.loadState();
-      const idx = state.favorites.indexOf(id);
-      if (idx === -1) {
-        state.favorites.push(id);
-        $(this).addClass('is-fav').find('i').removeClass('bi-heart').addClass('bi-heart-fill');
-        showToast(window.ArahLocalI18n.getLanguage() === 'en' ? 'Saved to favorite guides.' : 'Pemandu ditambahkan ke daftar favorit.');
-      } else {
-        state.favorites.splice(idx, 1);
-        $(this).removeClass('is-fav').find('i').removeClass('bi-heart-fill').addClass('bi-heart');
-        showToast(window.ArahLocalI18n.getLanguage() === 'en' ? 'Removed from favorite guides.' : 'Pemandu dihapus dari daftar favorit.', 'warning');
-      }
-      window.ArahLocalData.saveState(state);
+      toggleFavorite(Number($(this).attr('data-fav-guide')));
     });
+    paintFavorites();
 
     // Open chat modal trigger
     $(document).on('click', '[data-open-chat]', function (e) {
@@ -318,6 +348,8 @@
 
   window.ArahLocalApp = {
     formatIDR: formatIDR,
+    isFavorite: isFavorite,
+    toggleFavorite: toggleFavorite,
     formatUSDApprox: formatUSDApprox,
     statusBadgeHTML: statusBadgeHTML,
     paymentLabel: paymentLabel,
