@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            TempGuideStubSeeder::class,   // 10 guide contoh (ID 1..10) — hapus bila GuideSeeder Dina sudah ada
+            GuideSeeder::class,
             AdminUserSeeder::class,
             DemoUserSeeder::class,
             GuideAvailabilitySeeder::class,
