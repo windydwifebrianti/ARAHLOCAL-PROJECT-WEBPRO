@@ -3,42 +3,11 @@
 @section('title', 'Profil Pemandu — ARAHLOCAL')
 
 @section('content')
-<div id="alGuideProfileRoot" data-guide-id="{{ $guide->id }}">
-
-    {{-- Data profil dari database untuk JavaScript --}}
-    <script type="application/json" id="guideProfileData">
-        @json([
-            'id' => $guide->id,
-            'display_name' => $guide->display_name,
-            'slug' => $guide->slug,
-            'headline' => $guide->headline,
-            'main_province' => $guide->main_province,
-            'main_city' => $guide->main_city,
-            'region_label' => $guide->region_label,
-            'gender' => $guide->gender,
-            'short_bio' => $guide->short_bio,
-            'overview' => $guide->overview,
-            'about_text' => $guide->about_text,
-            'experience_years' => $guide->experience_years,
-            'hourly_rate' => $guide->hourly_rate,
-            'currency' => $guide->currency,
-            'verification_status' => $guide->verification_status,
-            'is_featured' => $guide->is_featured,
-            'reviews_avg_rating' => $guide->reviews_avg_rating,
-            'reviews_count' => $guide->reviews_count,
-            'reviews' => $guide->reviews->map(function ($review) {
-                return [
-                    'reviewer_name' => $review->reviewer_name,
-                    'reviewer_location' => $review->reviewer_location,
-                    'tour_title' => $review->tour_title,
-                    'rating' => $review->rating,
-                    'review_text' => $review->review_text,
-                    'traveled_at' => $review->traveled_at,
-                    'guide_response' => $review->guide_response,
-                ];
-            })->values(),
-        ])
-    </script>
+<div id="alGuideProfileRoot"
+     data-guide-id="{{ $guide->id }}"
+     data-guide-slug="{{ $guide->slug }}"
+     data-guide-name="{{ $guide->display_name }}"
+     data-hourly-rate="{{ (int) $guide->hourly_rate }}">
 
     {{-- HERO SECTION --}}
     <section class="bg-al-cream-soft py-4 border-bottom border-al">
@@ -104,8 +73,8 @@
 
                             <div class="position-relative flex-shrink-0">
                                 <img id="gpAvatarImg"
-                                     src="{{ asset('images/guides/guide-wayan.jpg') }}"
-                                     alt="Guide"
+                                     src="{{ $guide->photo_url }}"
+                                     alt="{{ $guide->display_name }}"
                                      class="rounded-4 border border-2 border-white shadow-sm"
                                      style="width:92px;height:92px;object-fit:cover;">
 
@@ -382,7 +351,29 @@
                             </a>
                         </div>
 
-                        <div id="gpSimilarGrid" class="row g-3"></div>
+                        <div id="gpSimilarGrid" class="row g-3">
+                            @foreach($similarGuides as $similar)
+                                <div class="col-md-4">
+                                    <a href="{{ route('guides.show', $similar->id) }}"
+                                       class="d-flex align-items-center gap-3 p-3 rounded-3 bg-al-cream-soft border border-al text-decoration-none text-dark h-100">
+                                        @if($similar->photo_url)
+                                            <img src="{{ $similar->photo_url }}"
+                                                 alt="{{ $similar->display_name }}"
+                                                 class="rounded-3 flex-shrink-0"
+                                                 style="width:54px;height:54px;object-fit:cover;">
+                                        @endif
+                                        <div class="min-w-0">
+                                            <div class="fw-bold small text-truncate">{{ $similar->display_name }}</div>
+                                            <div class="text-al-muted text-truncate" style="font-size:11.5px;">{{ $similar->region_label }}</div>
+                                            <div class="small fw-semibold text-al-primary">
+                                                <i class="bi bi-star-fill al-rating-star me-1"></i>{{ number_format($similar->reviews_avg_rating ?? 0, 2) }}
+                                                • Rp {{ number_format($similar->hourly_rate, 0, ',', '.') }}
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
 
                 </div>
