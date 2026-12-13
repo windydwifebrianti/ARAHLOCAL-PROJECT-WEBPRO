@@ -16,3 +16,11 @@ desktop.ini
 .env
 vendor/
 node_modules/
+
+# Laravel
+.env.*
+!.env.example
+.phpunit.result.cache
+public/hot
+public/storage
+database/*.sqlite

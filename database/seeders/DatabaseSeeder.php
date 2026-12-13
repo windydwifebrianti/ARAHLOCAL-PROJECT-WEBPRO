@@ -19,11 +19,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            GuideSeeder::class,
-            AdminUserSeeder::class,
-            DemoUserSeeder::class,
-            GuideAvailabilitySeeder::class,
-        ]);
+        $this->call(GuideSeeder::class);
+
+        // Akun demo memakai password yang tertulis di repo publik,
+        // jadi TIDAK boleh dibuat di server production.
+        if (app()->environment(['local', 'testing'])) {
+            $this->call([
+                AdminUserSeeder::class,
+                DemoUserSeeder::class,
+            ]);
+        }
+
+        $this->call(GuideAvailabilitySeeder::class);
     }
 }

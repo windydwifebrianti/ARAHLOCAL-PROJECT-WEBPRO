@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Hash;
  *   traveler : raditya.pratama@email.com / Arahlocal2026
  *   guide    : wayan.ubud@arahlocal.id   / Arahlocal2026
  *
- * Jalankan SETELAH TempGuideStubSeeder agar akun guide tertaut ke profil
+ * Jalankan SETELAH GuideSeeder agar akun guide tertaut ke profil
  * "I Wayan Sudarma" (ID 1) dan bisa dipesan lewat halaman booking.
  */
 class DemoUserSeeder extends Seeder
