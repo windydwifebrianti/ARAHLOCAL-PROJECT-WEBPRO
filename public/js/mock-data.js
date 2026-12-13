@@ -16,7 +16,7 @@
       timezone: 'WITA (UTC+8)',
       guideCount: 142,
       startRate: 210000,
-      image: '/images/destinations/bali.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg',
       tagline: { id: 'Pura suci, pantai eksotis, & budaya Subak', en: 'Sacred temples, coastal cliffs & Subak heritage' }
     },
     {
@@ -26,7 +26,7 @@
       timezone: 'WIB (UTC+7)',
       guideCount: 86,
       startRate: 185000,
-      image: '/images/destinations/yogyakarta.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borobudur_in_the_Afternoon.jpg/960px-Borobudur_in_the_Afternoon.jpg',
       tagline: { id: 'Warisan candi, keraton, & seni batik', en: 'Ancient temples, royal heritage & batik craft' }
     },
     {
@@ -36,7 +36,7 @@
       timezone: 'WITA (UTC+8)',
       guideCount: 54,
       startRate: 290000,
-      image: '/images/destinations/labuan-bajo.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Pulau_Padar_1.jpg/960px-Pulau_Padar_1.jpg',
       tagline: { id: 'Pulau Padar, Komodo, & ekspedisi phinisi', en: 'Padar Island, Komodo & phinisi sailing' }
     },
     {
@@ -46,7 +46,7 @@
       timezone: 'WIB (UTC+7)',
       guideCount: 68,
       startRate: 220000,
-      image: '/images/destinations/bromo.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bromo_sunrise_May2014.jpg/960px-Bromo_sunrise_May2014.jpg',
       tagline: { id: 'Kaldera vulkanik & matahari terbit di atas awan', en: 'Volcanic caldera & sunrise above the clouds' }
     },
     {
@@ -56,7 +56,7 @@
       timezone: 'WIT (UTC+9)',
       guideCount: 32,
       startRate: 340000,
-      image: '/images/destinations/raja-ampat.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pulau_Piaynemo%2C_Raja_Ampat.jpg/960px-Pulau_Piaynemo%2C_Raja_Ampat.jpg',
       tagline: { id: 'Gugusan karst Piaynemo & surga terumbu karang', en: 'Piaynemo karst islands & pristine coral reefs' }
     },
     {
@@ -66,7 +66,7 @@
       timezone: 'WITA (UTC+8)',
       guideCount: 61,
       startRate: 195000,
-      image: '/images/destinations/lombok.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rinjani_Mountain_Segara_Anak_Lake.jpg/960px-Rinjani_Mountain_Segara_Anak_Lake.jpg',
       tagline: { id: 'Pantai tropis, budaya Sasak, & Gunung Rinjani', en: 'Tropical coves, Sasak heritage & Mount Rinjani' }
     },
     {
@@ -76,7 +76,7 @@
       timezone: 'WIB (UTC+7)',
       guideCount: 44,
       startRate: 180000,
-      image: '/images/destinations/danau-toba.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg',
       tagline: { id: 'Danau vulkanik megah & tradisi Batak Samosir', en: 'Volcanic highland lake & Samosir Batak culture' }
     },
     {
@@ -86,7 +86,7 @@
       timezone: 'WITA (UTC+8)',
       guideCount: 79,
       startRate: 230000,
-      image: '/images/destinations/ubud.jpg',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg',
       tagline: { id: 'Terasering hijau, ritual melukat, & seni tradisional', en: 'Emerald rice terraces, melukat rituals & arts' }
     }
   ];
@@ -118,15 +118,15 @@
         { id: 'Subak Agro-Forestry', en: 'Subak Agro-Forestry' },
         { id: 'Filosofi Tri Hita Karana', en: 'Tri Hita Karana Heritage' }
       ],
-      photo: '/images/guides/guide-wayan.jpg',
-      coverPhoto: '/images/destinations/ubud.jpg',
+      photo: 'https://randomuser.me/api/portraits/men/32.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg',
       gallery: [
-        '/images/activities/melukat-ritual.jpg',
-        '/images/activities/rice-terrace.jpg',
-        '/images/destinations/ubud.jpg',
-        '/images/activities/culinary-market.jpg',
-        '/images/destinations/bali.jpg',
-        '/images/activities/volcano-sunrise.jpg'
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg/960px-Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg'
       ],
       quote: {
         id: '“Di Ubud, Anda bukan sekadar turis; Anda adalah tamu pura, keluarga kami, dan mitra menjaga kelestarian alam Bali.”',
@@ -192,9 +192,9 @@
         { id: 'Racik Jamu & Rempah', en: 'Jamu & Spice Alchemy' },
         { id: 'Kuliner Pusaka Bali', en: 'Balinese Heritage Cuisine' }
       ],
-      photo: '/images/guides/guide-kadek.jpg',
-      coverPhoto: '/images/activities/culinary-market.jpg',
-      gallery: ['/images/activities/culinary-market.jpg', '/images/destinations/bali.jpg', '/images/activities/rice-terrace.jpg', '/images/destinations/ubud.jpg'],
+      photo: 'https://randomuser.me/api/portraits/women/44.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg'],
       quote: {
         id: '“Rasa dan cerita rempah di pasar pagi adalah jendela terbaik untuk mengenal kehangatan masyarakat Bali.”',
         en: '“Morning market spices and heirloom recipes are the warmest doorway into Balinese life.”'
@@ -254,9 +254,9 @@
         { id: 'Geologi Kaldera', en: 'Caldera Geology Walk' },
         { id: 'Kopi Arabika Kintamani', en: 'Kintamani Coffee Trail' }
       ],
-      photo: '/images/guides/guide-gede.jpg',
-      coverPhoto: '/images/destinations/bromo.jpg',
-      gallery: ['/images/activities/volcano-sunrise.jpg', '/images/destinations/bromo.jpg', '/images/destinations/bali.jpg', '/images/activities/rice-terrace.jpg'],
+      photo: 'https://randomuser.me/api/portraits/men/75.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bromo_sunrise_May2014.jpg/960px-Bromo_sunrise_May2014.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg/960px-Mount_Bromo_at_sunrise%2C_showing_its_volcanoes_and_Mount_Semeru_%28background%29.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bromo_sunrise_May2014.jpg/960px-Bromo_sunrise_May2014.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg'],
       quote: {
         id: '“Setiap jalur pendakian memiliki cerita geologi dan keindahan alam yang layak dinikmati dengan aman.”',
         en: '“Every volcanic ridge tells a geological story best experienced safely at sunrise.”'
@@ -316,9 +316,9 @@
         { id: 'Teluk Tersembunyi', en: 'Secret Coastal Coves' },
         { id: 'Keselamatan Laut', en: 'Marine Safety Navigation' }
       ],
-      photo: '/images/guides/guide-ketut.jpg',
-      coverPhoto: '/images/activities/marine-snorkel.jpg',
-      gallery: ['/images/activities/marine-snorkel.jpg', '/images/destinations/bali.jpg', '/images/destinations/raja-ampat.jpg', '/images/destinations/lombok.jpg'],
+      photo: 'https://randomuser.me/api/portraits/men/52.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg/960px-Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg/960px-Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pulau_Piaynemo%2C_Raja_Ampat.jpg/960px-Pulau_Piaynemo%2C_Raja_Ampat.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rinjani_Mountain_Segara_Anak_Lake.jpg/960px-Rinjani_Mountain_Segara_Anak_Lake.jpg'],
       quote: {
         id: '“Laut adalah rumah bersama; mari menjelajahi keindahan terumbu karang Nusa Penida dengan tetap menjaganya.”',
         en: '“The ocean is our shared home—let us explore Nusa Penida’s reefs with care and respect.”'
@@ -376,9 +376,9 @@
         { id: 'Tenun Pewarna Alami', en: 'Natural Dye Weaving' },
         { id: 'Pura Kuno Tirta Empul', en: 'Ancient Tirta Temples' }
       ],
-      photo: '/images/guides/guide-putu.jpg',
-      coverPhoto: '/images/activities/melukat-ritual.jpg',
-      gallery: ['/images/activities/melukat-ritual.jpg', '/images/destinations/ubud.jpg', '/images/activities/batik-craft.jpg', '/images/activities/rice-terrace.jpg'],
+      photo: 'https://randomuser.me/api/portraits/women/68.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg/960px-Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg'],
       quote: {
         id: '“Tradisi hidup melalui tangan para perajin yang merawat warisan leluhur dengan penuh ketulusan.”',
         en: '“Living heritage endures through the hands of artisans who preserve ancestral wisdom.”'
@@ -435,9 +435,9 @@
         { id: 'Botani Hutan Hujan', en: 'Rainforest Botany' },
         { id: 'Pengamatan Burung Endemik', en: 'Endemic Bird Watching' }
       ],
-      photo: '/images/guides/guide-made.jpg',
-      coverPhoto: '/images/destinations/ubud.jpg',
-      gallery: ['/images/destinations/ubud.jpg', '/images/activities/rice-terrace.jpg', '/images/destinations/danau-toba.jpg', '/images/destinations/bali.jpg'],
+      photo: 'https://randomuser.me/api/portraits/men/22.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg/960px-Bali_-_Pura_Tirta_Empul_%282025%29_-_img_22.jpg'],
       quote: {
         id: '“Hutan hujan Munduk menyimpan harmoni flora dan suara alam yang menenangkan jiwa.”',
         en: '“Munduk’s highland rainforest holds a quiet symphony of native flora and endemic birds.”'
@@ -495,9 +495,9 @@
         { id: 'Keraton & Kotagede', en: 'Royal Palace & Kotagede' },
         { id: 'Workshop Batik Tulis', en: 'Hand-Drawn Batik Workshop' }
       ],
-      photo: '/images/guides/guide-bima.jpg',
-      coverPhoto: '/images/destinations/yogyakarta.jpg',
-      gallery: ['/images/destinations/yogyakarta.jpg', '/images/activities/batik-craft.jpg', '/images/activities/culinary-market.jpg', '/images/destinations/bromo.jpg'],
+      photo: 'https://randomuser.me/api/portraits/men/41.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borobudur_in_the_Afternoon.jpg/960px-Borobudur_in_the_Afternoon.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borobudur_in_the_Afternoon.jpg/960px-Borobudur_in_the_Afternoon.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg/960px-Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Bromo_sunrise_May2014.jpg/960px-Bromo_sunrise_May2014.jpg'],
       quote: {
         id: '“Setiap pahatan batu di Borobudur dan sudut lorong Kotagede menyimpan kisah peradaban Jawa yang memukau.”',
         en: '“Every stone carving at Borobudur and quiet Kotagede alley reveals timeless Javanese wisdom.”'
@@ -557,9 +557,9 @@
         { id: 'Taman Nasional Komodo', en: 'Komodo National Park' },
         { id: 'Snorkeling Pink Beach', en: 'Pink Beach Reef Safari' }
       ],
-      photo: '/images/guides/guide-rizal.jpg',
-      coverPhoto: '/images/destinations/labuan-bajo.jpg',
-      gallery: ['/images/destinations/labuan-bajo.jpg', '/images/activities/marine-snorkel.jpg', '/images/destinations/raja-ampat.jpg', '/images/destinations/lombok.jpg'],
+      photo: 'https://randomuser.me/api/portraits/men/64.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Pulau_Padar_1.jpg/960px-Pulau_Padar_1.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Pulau_Padar_1.jpg/960px-Pulau_Padar_1.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg/960px-Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pulau_Piaynemo%2C_Raja_Ampat.jpg/960px-Pulau_Piaynemo%2C_Raja_Ampat.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rinjani_Mountain_Segara_Anak_Lake.jpg/960px-Rinjani_Mountain_Segara_Anak_Lake.jpg'],
       quote: {
         id: '“Perairan Komodo adalah permata timur Indonesia—keselamatan keluarga dan pengalaman otentik selalu jadi prioritas.”',
         en: '“Komodo waters are Eastern Indonesia’s crown jewel—your safety and wonder come first.”'
@@ -617,9 +617,9 @@
         { id: 'Desa Adat Sade & Tenun', en: 'Sade Village & Weaving' },
         { id: 'Pantai Selatan Lombok', en: 'South Lombok Coves' }
       ],
-      photo: '/images/guides/guide-siti.jpg',
-      coverPhoto: '/images/destinations/lombok.jpg',
-      gallery: ['/images/destinations/lombok.jpg', '/images/activities/marine-snorkel.jpg', '/images/activities/culinary-market.jpg', '/images/activities/batik-craft.jpg'],
+      photo: 'https://randomuser.me/api/portraits/women/26.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rinjani_Mountain_Segara_Anak_Lake.jpg/960px-Rinjani_Mountain_Segara_Anak_Lake.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Rinjani_Mountain_Segara_Anak_Lake.jpg/960px-Rinjani_Mountain_Segara_Anak_Lake.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg/960px-Raja_Ampat_Santa_Claus_Pygmy_Seahorse.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg/960px-Batik_Artisan_Applying_Wax_with_Canting_in_Trusmi_Cirebon_Indonesia.jpg'],
       quote: {
         id: '“Lombok memadukan keramahan budaya Sasak dengan keindahan pantai dan perbukitan hijau yang masih alami.”',
         en: '“Lombok blends heartfelt Sasak hospitality with unspoiled coastal hills and turquoise bays.”'
@@ -676,9 +676,9 @@
         { id: 'Sejarah Rumah Bolon & Ulos', en: 'Rumah Bolon & Ulos Heritage' },
         { id: 'Panorama Bukit Holbung', en: 'Holbung Hill Panorama' }
       ],
-      photo: '/images/guides/guide-naomi.jpg',
-      coverPhoto: '/images/destinations/danau-toba.jpg',
-      gallery: ['/images/destinations/danau-toba.jpg', '/images/activities/culinary-market.jpg', '/images/activities/rice-terrace.jpg', '/images/destinations/yogyakarta.jpg'],
+      photo: 'https://randomuser.me/api/portraits/women/12.jpg',
+      coverPhoto: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lake_Toba_and_the_surrounding_hills.jpg/960px-Lake_Toba_and_the_surrounding_hills.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/2016_Pasar_Pabean.jpg/960px-2016_Pasar_Pabean.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg/960px-Bali_%E2%80%93_Rice_terrace_%282687339411%29.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borobudur_in_the_Afternoon.jpg/960px-Borobudur_in_the_Afternoon.jpg'],
       quote: {
         id: '“Horas! Di tepian Danau Toba, setiap tenunan ulos dan perbukitan hijau bercerita tentang persaudaraan.”',
         en: '“Horas! Along Lake Toba’s shores, every woven ulos and misty hill tells a story of kinship.”'
@@ -725,7 +725,7 @@
       verified: true,
       languages: ['Bahasa Indonesia (ID)', 'English (EN)'],
       bio: 'Penikmat budaya lokal, kopi Nusantara, dan trekking ringan.',
-      avatar: '/images/avatars/traveler-raditya.jpg'
+      avatar: 'https://randomuser.me/api/portraits/men/36.jpg'
     },
     favorites: [1, 7],
     bookings: [
@@ -733,7 +733,7 @@
         id: 'BOOK-ARH-81249',
         guideId: 1,
         guideName: 'I Wayan Sudarma',
-        guidePhoto: '/images/guides/guide-wayan.jpg',
+        guidePhoto: 'https://randomuser.me/api/portraits/men/32.jpg',
         destination: 'Ubud & Gianyar, Bali',
         date: '2026-12-12',
         timeSlot: '08:00 - 12:00 WITA',
@@ -756,7 +756,7 @@
         id: 'BOOK-YOG-44282',
         guideId: 7,
         guideName: 'Bima Arya Prasetya',
-        guidePhoto: '/images/guides/guide-bima.jpg',
+        guidePhoto: 'https://randomuser.me/api/portraits/men/41.jpg',
         destination: 'Yogyakarta & Borobudur',
         date: '2026-11-18',
         timeSlot: '07:00 - 11:00 WIB',
@@ -780,7 +780,7 @@
         id: 'BOOK-LBJ-90511',
         guideId: 8,
         guideName: 'Kapten Rizal Pratama',
-        guidePhoto: '/images/guides/guide-rizal.jpg',
+        guidePhoto: 'https://randomuser.me/api/portraits/men/64.jpg',
         destination: 'Labuan Bajo & Komodo, NTT',
         date: '2026-12-20',
         timeSlot: '07:00 - 11:00 WITA',
@@ -803,7 +803,7 @@
         id: 'BOOK-BTL-31904',
         guideId: 3,
         guideName: 'Gede Ariantara',
-        guidePhoto: '/images/guides/guide-gede.jpg',
+        guidePhoto: 'https://randomuser.me/api/portraits/men/75.jpg',
         destination: 'Mount Batur & Kintamani, Bali',
         date: '2026-11-02',
         timeSlot: '04:00 - 08:00 WITA',
@@ -829,7 +829,7 @@
         guideId: 1,
         author: 'Sarah Mitchell',
         country: 'Australia',
-        avatar: '/images/avatars/reviewer-sarah.jpg',
+        avatar: 'https://randomuser.me/api/portraits/women/65.jpg',
         date: 'Nov 2026',
         tag: 'Ritual Melukat',
         rating: 5,
@@ -841,7 +841,7 @@
         guideId: 1,
         author: 'Lucas Becker',
         country: 'Jerman',
-        avatar: '/images/avatars/reviewer-lucas.jpg',
+        avatar: 'https://randomuser.me/api/portraits/men/18.jpg',
         date: 'Okt 2026',
         tag: 'Subak & Hutan',
         rating: 5,
@@ -853,7 +853,7 @@
         guideId: 1,
         author: 'Rian & Annisa',
         country: 'Indonesia',
-        avatar: '/images/avatars/reviewer-rian.jpg',
+        avatar: 'https://randomuser.me/api/portraits/men/29.jpg',
         date: 'Okt 2026',
         tag: 'Tur Keluarga',
         rating: 5,
@@ -865,7 +865,7 @@
         guideId: 7,
         author: 'Raditya Pratama',
         country: 'Indonesia',
-        avatar: '/images/avatars/traveler-raditya.jpg',
+        avatar: 'https://randomuser.me/api/portraits/men/36.jpg',
         date: 'Nov 2026',
         tag: 'Cagar Budaya',
         rating: 5,
@@ -908,9 +908,9 @@
       { id: 'USR-006', name: 'Dina Lusiyana', email: 'admin@arahlocal.id', role: 'Administrator', city: 'Bandung', joined: '2024-01-01', status: 'Active' }
     ],
     adminVerifications: [
-      { id: 'VER-101', name: 'Naomi Sinaga', photo: '/images/guides/guide-naomi.jpg', city: 'Danau Toba & Samosir', docType: 'KTP + Sertifikat Geopark Toba', licenseNo: 'HPI-SUMUT-1482', submitted: '2026-12-01', status: 'pending' },
-      { id: 'VER-102', name: 'Hendra Wijaya', photo: '/images/guides/guide-gede.jpg', city: 'Gunung Bromo, Jatim', docType: 'KTP + Lisensi APGI & P3K', licenseNo: 'APGI-JTM-5519', submitted: '2026-12-02', status: 'pending' },
-      { id: 'VER-103', name: 'Ni Kadek Ayu Lestari', photo: '/images/guides/guide-kadek.jpg', city: 'Denpasar & Sanur, Bali', docType: 'KTP + Lisensi HPI Bali', licenseNo: 'HPI-BLI-6104', submitted: '2026-11-20', status: 'approved' }
+      { id: 'VER-101', name: 'Naomi Sinaga', photo: 'https://randomuser.me/api/portraits/women/12.jpg', city: 'Danau Toba & Samosir', docType: 'KTP + Sertifikat Geopark Toba', licenseNo: 'HPI-SUMUT-1482', submitted: '2026-12-01', status: 'pending' },
+      { id: 'VER-102', name: 'Hendra Wijaya', photo: 'https://randomuser.me/api/portraits/men/75.jpg', city: 'Gunung Bromo, Jatim', docType: 'KTP + Lisensi APGI & P3K', licenseNo: 'APGI-JTM-5519', submitted: '2026-12-02', status: 'pending' },
+      { id: 'VER-103', name: 'Ni Kadek Ayu Lestari', photo: 'https://randomuser.me/api/portraits/women/44.jpg', city: 'Denpasar & Sanur, Bali', docType: 'KTP + Lisensi HPI Bali', licenseNo: 'HPI-BLI-6104', submitted: '2026-11-20', status: 'approved' }
     ],
     adminReports: [
       { id: 'RPT-201', reporter: 'Lucas Becker', reported: 'Akun Penawaran Tidak Resmi #881', category: 'Pelanggaran Tarif', description: 'Meminta pembayaran tunai tambahan di luar rincian estimasi aplikasi.', date: '2026-12-01', status: 'in_review' },

@@ -23,10 +23,10 @@
       <div class="col-lg-6">
         <div class="row g-3">
           <div class="col-6">
-            <img src="{{ asset('images/destinations/yogyakarta.jpg') }}" alt="Yogyakarta" class="w-100 rounded-4 shadow-sm" style="height:220px;object-fit:cover;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Borobudur_in_the_Afternoon.jpg/960px-Borobudur_in_the_Afternoon.jpg" alt="Yogyakarta" class="w-100 rounded-4 shadow-sm" style="height:220px;object-fit:cover;">
           </div>
           <div class="col-6">
-            <img src="{{ asset('images/destinations/raja-ampat.jpg') }}" alt="Raja Ampat" class="w-100 rounded-4 shadow-sm mt-4" style="height:220px;object-fit:cover;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pulau_Piaynemo%2C_Raja_Ampat.jpg/960px-Pulau_Piaynemo%2C_Raja_Ampat.jpg" alt="Raja Ampat" class="w-100 rounded-4 shadow-sm mt-4" style="height:220px;object-fit:cover;">
           </div>
         </div>
       </div>

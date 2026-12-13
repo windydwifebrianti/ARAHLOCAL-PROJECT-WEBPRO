@@ -62,7 +62,7 @@
 
                             <img
                                 id="upAvatarImg"
-                                src="{{ asset('images/avatars/traveler-raditya.jpg') }}"
+                                src="https://randomuser.me/api/portraits/men/36.jpg"
                                 alt="Avatar Traveler"
                                 class="rounded-4 border border-2 border-white shadow-sm"
                                 style="width:86px;height:86px;object-fit:cover;"

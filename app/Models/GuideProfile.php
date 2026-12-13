@@ -15,16 +15,16 @@ class GuideProfile extends Model
      * jadi sementara dipetakan dari slug ke file di public/images/guides.
      */
     private const PHOTOS = [
-        'i-wayan-sudarma' => 'images/guides/guide-wayan.jpg',
-        'ni-kadek-ayu-lestari' => 'images/guides/guide-kadek.jpg',
-        'gede-ariantara' => 'images/guides/guide-gede.jpg',
-        'ketut-suweta' => 'images/guides/guide-ketut.jpg',
-        'putu-saraswati' => 'images/guides/guide-putu.jpg',
-        'made-sukadana' => 'images/guides/guide-made.jpg',
-        'bima-arya-prasetya' => 'images/guides/guide-bima.jpg',
-        'rizal-pratama' => 'images/guides/guide-rizal.jpg',
-        'siti-rahmawati' => 'images/guides/guide-siti.jpg',
-        'naomi-sinaga' => 'images/guides/guide-naomi.jpg',
+        'i-wayan-sudarma' => 'https://randomuser.me/api/portraits/men/32.jpg',
+        'ni-kadek-ayu-lestari' => 'https://randomuser.me/api/portraits/women/44.jpg',
+        'gede-ariantara' => 'https://randomuser.me/api/portraits/men/75.jpg',
+        'ketut-suweta' => 'https://randomuser.me/api/portraits/men/52.jpg',
+        'putu-saraswati' => 'https://randomuser.me/api/portraits/women/68.jpg',
+        'made-sukadana' => 'https://randomuser.me/api/portraits/men/22.jpg',
+        'bima-arya-prasetya' => 'https://randomuser.me/api/portraits/men/41.jpg',
+        'rizal-pratama' => 'https://randomuser.me/api/portraits/men/64.jpg',
+        'siti-rahmawati' => 'https://randomuser.me/api/portraits/women/26.jpg',
+        'naomi-sinaga' => 'https://randomuser.me/api/portraits/women/12.jpg',
     ];
 
     protected $fillable = [

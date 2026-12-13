@@ -17,14 +17,14 @@
       <!-- Hero Editorial Photo Card -->
       <div class="col-lg-6">
         <div class="al-hero-visual">
-          <img src="{{ asset('images/destinations/hero-bali-ubud.jpg') }}" alt="Pemandu lokal ARAHLOCAL di terasering Ubud Bali">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/1_Tegalalang_rice_terrace_ubud_bali.jpg/1280px-1_Tegalalang_rice_terrace_ubud_bali.jpg" alt="Pemandu lokal ARAHLOCAL di terasering Ubud Bali">
           <div class="al-hero-live-badge">
             <span class="al-live-dot"></span>
             <span data-i18n="hero.live_badge">Aktif</span>
           </div>
           <a href="{{ url('/guides/1') }}" class="al-hero-guide-float text-decoration-none text-dark">
             <div class="d-flex align-items-center gap-3">
-              <img src="{{ asset('images/guides/guide-wayan.jpg') }}" alt="I Wayan Sudarma">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="I Wayan Sudarma">
               <div>
                 <div class="fw-bold text-al-primary">I Wayan Sudarma <i class="bi bi-patch-check-fill ms-1"></i></div>
                 <div class="small text-al-muted">HPI Certified Ubud Naturalist</div>
@@ -224,7 +224,7 @@
           <div class="al-rating-star mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
           <p class="small text-al-muted flex-grow-1">“Wayan membuat perjalanan Bali kami tak terlupakan. Kami melihat mata air suci dan terasering Subak yang tenang jauh dari keramaian turis.”</p>
           <div class="d-flex align-items-center gap-3 pt-3 border-top border-al">
-            <img src="{{ asset('images/avatars/reviewer-sarah.jpg') }}" alt="Sarah Mitchell" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Mitchell" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
             <div>
               <div class="fw-bold small">Sarah Mitchell</div>
               <div class="text-al-muted" style="font-size:12px;">Melbourne, Australia • Dipandu Wayan</div>
@@ -237,7 +237,7 @@
           <div class="al-rating-star mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
           <p class="small text-al-muted flex-grow-1">“Sebagai wisatawan lokal, saya takjub betapa dalamnya pengetahuan Mas Bima tentang sejarah relief Borobudur. Sangat edukatif dan menyenangkan!”</p>
           <div class="d-flex align-items-center gap-3 pt-3 border-top border-al">
-            <img src="{{ asset('images/avatars/reviewer-rian.jpg') }}" alt="Rian & Annisa" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
+            <img src="https://randomuser.me/api/portraits/men/29.jpg" alt="Rian & Annisa" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
             <div>
               <div class="fw-bold small">Rian &amp; Annisa</div>
               <div class="text-al-muted" style="font-size:12px;">Jakarta, Indonesia • Dipandu Bima</div>
@@ -250,7 +250,7 @@
           <div class="al-rating-star mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
           <p class="small text-al-muted flex-grow-1">“Kapten Rizal menjaga keluarga kami tetap aman dan nyaman di perairan Komodo. Pengetahuannya tentang arus laut dan spot manta luar biasa.”</p>
           <div class="d-flex align-items-center gap-3 pt-3 border-top border-al">
-            <img src="{{ asset('images/avatars/reviewer-lucas.jpg') }}" alt="Lucas Becker" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
+            <img src="https://randomuser.me/api/portraits/men/18.jpg" alt="Lucas Becker" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
             <div>
               <div class="fw-bold small">Lucas Becker</div>
               <div class="text-al-muted" style="font-size:12px;">Hamburg, Jerman • Dipandu Rizal</div>

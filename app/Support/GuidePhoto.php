@@ -29,6 +29,10 @@ final class GuidePhoto
             }
         }
 
+        if ($guide->photo_url) {
+            return $guide->photo_url;
+        }
+
         foreach (explode('-', (string) $guide->slug) as $token) {
             $file = public_path("images/guides/guide-{$token}.jpg");
 

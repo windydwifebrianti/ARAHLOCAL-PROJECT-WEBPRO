@@ -218,7 +218,7 @@
 
                         <img
                             id="alNavUserAvatar"
-                            src="{{ asset('images/avatars/traveler-raditya.jpg') }}"
+                            src="https://randomuser.me/api/portraits/men/36.jpg"
                             alt="User"
                             class="rounded-circle"
                             style="width:30px;height:30px;object-fit:cover;"

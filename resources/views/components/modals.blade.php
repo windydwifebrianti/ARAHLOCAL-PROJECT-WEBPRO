@@ -4,7 +4,7 @@
     <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
       <div class="modal-header bg-al-primary text-white border-0 py-3">
         <div class="d-flex align-items-center gap-3">
-          <img id="alChatGuideAvatar" src="{{ asset('images/guides/guide-wayan.jpg') }}" alt="Guide" class="rounded-circle border border-2 border-white" style="width:42px;height:42px;object-fit:cover;">
+          <img id="alChatGuideAvatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Guide" class="rounded-circle border border-2 border-white" style="width:42px;height:42px;object-fit:cover;">
           <div>
             <h6 id="alChatGuideName" class="mb-0 text-white">I Wayan Sudarma</h6>
             <div id="alChatGuideRegion" class="small text-white-50">Ubud &amp; Gianyar, Bali • &lt; 15 mnt</div>

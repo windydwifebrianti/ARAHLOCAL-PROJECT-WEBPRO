@@ -46,7 +46,7 @@
                 <div class="col-md-8">
                     <div class="rounded-4 overflow-hidden shadow-sm" style="height:320px;">
                         <img id="gpCoverImg"
-                             src="{{ asset('images/destinations/ubud.jpg') }}"
+                             src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rice_terraces%2C_Bali.jpg/960px-Rice_terraces%2C_Bali.jpg"
                              alt="Cover"
                              class="w-100 h-100"
                              style="object-fit:cover;">
@@ -56,7 +56,7 @@
                 <div class="col-md-4 d-none d-md-block">
                     <div class="rounded-4 overflow-hidden shadow-sm" style="height:320px;">
                         <img id="gpSecondCoverImg"
-                             src="{{ asset('images/activities/melukat-ritual.jpg') }}"
+                             src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg/960px-Bali_-_bathing_%28Melukat%29_at_Pura_Tirta_Empul_%282025%29_-_img_07.jpg"
                              alt="Activity"
                              class="w-100 h-100"
                              style="object-fit:cover;">
